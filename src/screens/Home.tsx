@@ -1,0 +1,48 @@
+import { Card } from '../components/ui/Card'
+import { Icon } from '../components/ui/Icon'
+import { Trainer2D } from '../components/ui/Trainer2D'
+import { useSettings } from '../store/settings'
+import { Screen } from './Screen'
+
+const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+
+function greeting(h: number) { return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening' }
+
+export function Home() {
+  const { profile } = useSettings()
+  const now = new Date()
+  const today = now.getDay()
+  const isTraining = profile.workoutDays.includes(today)
+  const next = [1, 2, 3, 4, 5, 6, 7].map((n) => (today + n) % 7).find((d) => profile.workoutDays.includes(d))
+  const date = now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })
+  return (
+    <Screen title={`${greeting(now.getHours())}${profile.name ? ', ' + profile.name : ''} 👋`} subtitle={date}>
+      <Card className="mb-4 overflow-hidden bg-forest/60 p-5">
+        <p className="text-xs font-bold uppercase tracking-widest text-accent-ink">Today</p>
+        <h2 className="mt-1 text-2xl font-extrabold">{isTraining ? 'Training day' : 'Recovery day'}</h2>
+        <p className="mt-1 text-muted">{isTraining ? 'Your workout library arrives in the next milestone – for now, warm up and move well.'
+          : 'Rest is part of the plan. Light walking or stretching is plenty.'}</p>
+        {next !== undefined && !isTraining && <p className="mt-3 text-sm font-semibold">Next training day: {DAY[next]}</p>}
+      </Card>
+      <Card className="mb-4 flex items-center gap-2 p-5 pr-2">
+        <div className="flex-1">
+          <p className="text-xs font-bold uppercase tracking-widest text-accent-ink">Your trainer</p>
+          <p className="mt-2 text-lg font-bold">{isTraining ? "Let's make today count – at your pace." : 'Enjoy the rest day. Recovery is progress.'}</p>
+        </div>
+        <Trainer2D pose="greeting" size={120} />
+      </Card>
+      <Card className="p-5">
+        <div className="flex items-center gap-3"><span className="text-accent-ink"><Icon name="calendar" /></span><p className="font-bold">Your week</p></div>
+        <div className="mt-4 grid grid-cols-7 gap-2 text-center text-xs font-semibold">
+          {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, n) => (
+            <div key={n} className="flex flex-col items-center gap-1.5">
+              <span className="text-muted">{d}</span>
+              <span className={`grid h-9 w-9 place-items-center rounded-full ${profile.workoutDays.includes(n) ? 'bg-lime-grad text-on-accent' : 'bg-surface2 text-muted'} ${n === today ? 'ring-2 ring-ink/60 ring-offset-2 ring-offset-surface' : ''}`}>
+                {profile.workoutDays.includes(n) ? <Icon name="dumbbell" size={16} /> : '·'}
+              </span>
+            </div>))}
+        </div>
+      </Card>
+    </Screen>
+  )
+}

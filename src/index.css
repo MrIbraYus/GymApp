@@ -1,0 +1,69 @@
+@import '@fontsource-variable/dm-sans';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Design tokens (RGB triplets so Tailwind alpha works) ---------- */
+:root, [data-theme='dark'] {
+  --bg: 7 9 8;
+  --surface: 17 21 19;
+  --surface2: 26 32 29;
+  --forest: 16 46 28;
+  --ink: 244 247 244;
+  --muted: 148 160 152;
+  --accent: 184 245 0;
+  --accent-ink: 184 245 0;
+  --on-accent: 8 12 6;
+  --danger: 255 107 94;
+  --warn: 255 184 77;
+  --line: 255 255 255;
+  --line-a: 0.08;
+  --shadow-card: 0 10px 30px -12px rgb(0 0 0 / 0.7);
+  --shadow-glow: 0 0 28px 2px rgb(184 245 0 / 0.35);
+  --hero: radial-gradient(120% 80% at 50% -10%, rgb(22 70 38 / 0.9) 0%, rgb(7 9 8 / 0) 70%);
+  --lime-grad: linear-gradient(135deg, #b8f500 0%, #3fcf6b 100%);
+  color-scheme: dark;
+}
+[data-theme='light'] {
+  --bg: 244 246 243;
+  --surface: 255 255 255;
+  --surface2: 232 236 231;
+  --forest: 222 240 214;
+  --ink: 13 20 15;
+  --muted: 88 100 92;
+  --accent: 160 224 0;
+  --accent-ink: 52 104 0;
+  --on-accent: 10 18 6;
+  --danger: 200 50 40;
+  --warn: 170 100 0;
+  --line: 13 20 15;
+  --line-a: 0.1;
+  --shadow-card: 0 8px 24px -10px rgb(20 40 20 / 0.18);
+  --shadow-glow: 0 6px 20px 0 rgb(120 190 0 / 0.35);
+  --hero: radial-gradient(120% 80% at 50% -10%, rgb(190 235 150 / 0.8) 0%, rgb(244 246 243 / 0) 70%);
+  --lime-grad: linear-gradient(135deg, #b8f500 0%, #5fd97f 100%);
+  color-scheme: light;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0; background: rgb(var(--bg)); color: rgb(var(--ink));
+  font-family: 'DM Sans Variable', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none; transition: background-color .25s ease, color .25s ease;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid rgb(var(--accent-ink)); outline-offset: 2px; }
+
+@layer utilities {
+  .pt-safe { padding-top: max(env(safe-area-inset-top), 12px); }
+  .pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 12px); }
+  .bg-hero { background-image: var(--hero); }
+  .bg-lime-grad { background-image: var(--lime-grad); }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+  .touch-target { min-width: 44px; min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

@@ -1,0 +1,45 @@
+import { useState } from 'react'
+import { Card } from '../components/ui/Card'
+import { Chip } from '../components/ui/Chip'
+import { Segmented } from '../components/ui/Segmented'
+import { Button } from '../components/ui/Button'
+import { useSettings, type Level } from '../store/settings'
+import { Screen } from './Screen'
+
+const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+
+export function Profile() {
+  const { profile, updateProfile, theme, setTheme, resetAll } = useSettings()
+  const [confirm, setConfirm] = useState(false)
+  return (
+    <Screen title="Profile" subtitle="Settings are saved on this device">
+      <Card className="mb-4 p-5">
+        <label className="text-sm font-bold text-muted" htmlFor="name">First name</label>
+        <input id="name" maxLength={30} value={profile.name} onChange={(e) => updateProfile({ name: e.target.value })} placeholder="Your name"
+          className="mt-2 w-full rounded-2xl bg-surface2 px-4 py-3 font-semibold outline-none" />
+        <p className="mb-2 mt-5 text-sm font-bold text-muted">Experience level</p>
+        <Segmented<Level> label="Experience" value={profile.level} onChange={(level) => updateProfile({ level })}
+          options={[{ id: 'beginner', label: 'Beginner' }, { id: 'intermediate', label: 'Mid' }, { id: 'advanced', label: 'Advanced' }]} />
+      </Card>
+      <Card className="mb-4 p-5">
+        <p className="mb-3 font-bold">Weekly availability</p>
+        <div className="flex flex-wrap gap-2">{DAYS.map((d, n) => {
+          const on = profile.workoutDays.includes(n)
+          return <Chip key={d} selected={on} onClick={() => updateProfile({ workoutDays: on ? profile.workoutDays.filter((x) => x !== n) : [...profile.workoutDays, n].sort() })}>{d}</Chip>
+        })}</div>
+      </Card>
+      <Card className="mb-4 p-5">
+        <p className="mb-3 font-bold">Appearance</p>
+        <Segmented label="Theme" value={theme} onChange={setTheme} options={[{ id: 'dark', label: 'Dark' }, { id: 'light', label: 'Light' }, { id: 'system', label: 'System' }]} />
+      </Card>
+      <Card className="p-5">
+        <p className="font-bold">Data</p>
+        <p className="mb-3 text-sm text-muted">Resets settings and onboarding on this device.</p>
+        {confirm ? (
+          <div className="flex gap-2"><Button variant="soft" className="flex-1" onClick={() => setConfirm(false)}>Cancel</Button>
+            <Button className="flex-1" onClick={() => { resetAll(); setConfirm(false) }}>Yes, reset</Button></div>
+        ) : <Button variant="soft" onClick={() => setConfirm(true)}>Reset app</Button>}
+      </Card>
+    </Screen>
+  )
+}
