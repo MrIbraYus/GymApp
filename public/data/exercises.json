@@ -138,7 +138,7 @@
     "mp4": "videos/exercises/lunges.mp4",
     "webm": "videos/exercises/lunges.webm",
     "poster": "videos/exercises/posters/lunges.jpg",
-    "reviewed": false,
+    "reviewed": true,
     "aspect": 1.8,
     "v": "1324c2f7"
    },
