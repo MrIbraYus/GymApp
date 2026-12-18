@@ -11,7 +11,7 @@ export interface Exercise {
   video?: ExerciseVideo; tags: string[]
 }
 export interface RoutineItem { exerciseId: string; sets: number; reps?: number; seconds?: number; rest: number }
-export interface Routine { id: string; name: string; level: Difficulty; description: string; items: RoutineItem[] }
+export interface Routine { id: string; name: string; level: Difficulty; description: string; items: RoutineItem[]; /** ISO time of last edit (custom routines; used by sync) */ updatedAt?: string }
 
 const BASE = import.meta.env.BASE_URL
 /** Resolve a catalogue-relative asset path (e.g. "videos/exercises/squats.mp4") against the deploy base. */

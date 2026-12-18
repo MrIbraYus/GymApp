@@ -15,9 +15,11 @@ import { Planner } from './screens/Planner'
 import { Profile } from './screens/Profile'
 import { useSettings } from './store/settings'
 import { useTheme } from './theme/useTheme'
+import { useCloudSync } from './lib/useCloudSync'
 
 export default function App() {
   useTheme()
+  useCloudSync()
   const onboarded = useSettings((s) => s.onboarded)
   const [splash, setSplash] = useState(true)
   useEffect(() => { const t = setTimeout(() => setSplash(false), 1500); return () => clearTimeout(t) }, [])

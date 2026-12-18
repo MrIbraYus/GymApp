@@ -4,6 +4,7 @@ import { Chip } from '../components/ui/Chip'
 import { Segmented } from '../components/ui/Segmented'
 import { Button } from '../components/ui/Button'
 import { useSettings, type Level } from '../store/settings'
+import { AccountCard } from '../components/AccountCard'
 import { Screen } from './Screen'
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
@@ -13,6 +14,7 @@ export function Profile() {
   const [confirm, setConfirm] = useState(false)
   return (
     <Screen title="Profile" subtitle="Settings are saved on this device">
+      <AccountCard />
       <Card className="mb-4 p-5">
         <label className="text-sm font-bold text-muted" htmlFor="name">First name</label>
         <input id="name" maxLength={30} value={profile.name} onChange={(e) => updateProfile({ name: e.target.value })} placeholder="Your name"

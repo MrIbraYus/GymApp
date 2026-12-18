@@ -57,3 +57,6 @@ The 3D-character approach was dropped (scripts archived in `blender/`). Exercise
 - **Workouts → Create routine** (`/builder/new`): name, add exercises from the library, set sets / reps or seconds / rest, reorder, remove, edit and delete. Validation and safe ranges live in `src/lib/planner.ts` (unit-tested).
 - **Weekly plan** (`/planner`, Monday-first): up to 3 workouts per day, built-in or your own. Saved workouts tick the planned entry off for that day; Home shows today's planned workout. Deleting a routine removes it from the plan.
 - Data is stored on the device (`fitr-plans`, zustand persist). It will be mirrored to Supabase in the sync milestone.
+
+## Cloud sync (Supabase, optional)
+Email/password sign-in and sync are implemented but **have not been tested against a live Supabase project** (none was available while building). The merge/sync logic is unit-tested with a fake backend; the real database calls and auth flows need to be verified once you add your project. Without `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` the app runs local-only and the Profile screen says so. Setup: `supabase/README.md`.
