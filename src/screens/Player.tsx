@@ -7,7 +7,8 @@ import { Icon } from '../components/ui/Icon'
 import { ProgressRing } from '../components/ui/ProgressRing'
 import { haptic } from '../lib/haptics'
 import { sfx } from '../lib/sound'
-import { targetLabel, useCatalogue, type Exercise, type Routine } from '../lib/exercises'
+import { targetLabel, type Exercise, type Routine } from '../lib/exercises'
+import { useRoutines } from '../lib/useRoutines'
 import { initSession, progress, reduce, summarize } from '../lib/workoutSession'
 import { useHistory } from '../store/history'
 import { useSettings } from '../store/settings'
@@ -15,7 +16,7 @@ import { useSettings } from '../store/settings'
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 
 export function Player() {
-  const { id = '' } = useParams(); const cat = useCatalogue(); const nav = useNavigate()
+  const { id = '' } = useParams(); const cat = useRoutines(); const nav = useNavigate()
   const routine = useMemo<Routine | undefined>(() => {
     if (id.startsWith('ex:')) {
       const e = cat.exercises.find((x) => x.id === id.slice(3)); if (!e) return undefined

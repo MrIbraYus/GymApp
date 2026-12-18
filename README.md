@@ -10,7 +10,7 @@ Planned backend: Supabase. Planned hosting: GitHub Pages (`/GymApp/`).
 | 1 | Design system, branding, splash, onboarding, navigation, themes | ✅ done |
 | 2 | Home dashboard, exercise library, exercise details | ⏳ next |
 | 3 | Blender trainer, GLB integration, first animations | ⏳ |
-| 4 | Workout player, timers, planner, routines | ⏳ |
+| 4 | Workout player, timers, planner, routines | ✅ |
 | 5 | Supabase auth/DB, offline persistence | ⏳ |
 | 6 | Streaks, XP, achievements, challenges | ⏳ |
 | 7 | Analytics, goals, Discover, monthly reports | ⏳ |
@@ -51,4 +51,9 @@ The 3D-character approach was dropped (scripts archived in `blender/`). Exercise
 - Workout player (`/play/:routineId`, or `/play/ex:<exerciseId>` for a single exercise): exercise N of M, target reps/duration, set tracker, rep stepper, timed-set countdown, rest timer (+15 s / skip), pause/resume, previous/next/skip/restart, end-with-confirmation, summary with private notes. **A workout is only saved when you tap "Save workout"** (idempotent by id).
 - Logic lives in `src/lib/workoutSession.ts` (pure reducer, unit-tested). Sound effects are synthesized with Web Audio (toggle in Profile); no music is bundled – a licensed/royalty-free soundtrack would need to be supplied.
 - Tested: unit tests (`npm test`), and a headless-Chromium iPhone-14 run of search → filter → detail → player → rest → pause → complete → save, both with no videos (fallback) and with a synthetic test clip kept outside the repo (video path: muted, loop, inline, poster).
-- Not done yet: offline caching of videos (planned with the PWA milestone), custom routine builder/planner, Supabase-backed catalogue.
+- Not done yet: offline caching of videos (planned with the PWA milestone), Supabase-backed catalogue and cloud sync of custom routines and the weekly plan (both are stored on-device for now).
+
+## Routine builder & weekly planner
+- **Workouts → Create routine** (`/builder/new`): name, add exercises from the library, set sets / reps or seconds / rest, reorder, remove, edit and delete. Validation and safe ranges live in `src/lib/planner.ts` (unit-tested).
+- **Weekly plan** (`/planner`, Monday-first): up to 3 workouts per day, built-in or your own. Saved workouts tick the planned entry off for that day; Home shows today's planned workout. Deleting a routine removes it from the plan.
+- Data is stored on the device (`fitr-plans`, zustand persist). It will be mirrored to Supabase in the sync milestone.
