@@ -134,8 +134,7 @@ def build_all():
     gh = head_field(); sv, sf = gh.mesh()
     beard, hair, brow = hair_beard(gh)
     from skimage import measure
-    def m(F):
-        v, f, _, _ = measure.marching_cubes(F, 0.0, spacing=(gh.h,) * 3); return (v + gh.lo).astype(np.float32), f.astype(np.int32)
+    def m(F): return mesh_of(F, gh.lo, gh.h)
     out = {'skin': (sv, sf), 'beard': m(beard), 'hair': m(hair), 'brow': m(brow)}
     tg = teeth(); out['teeth'] = tg.mesh()
     eg = eyeball(); out['eye'] = eg.mesh()

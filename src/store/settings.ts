@@ -16,9 +16,11 @@ export interface Profile {
 
 interface SettingsState {
   theme: ThemePref
+  sound: boolean
   onboarded: boolean
   profile: Profile
   setTheme: (t: ThemePref) => void
+  setSound: (v: boolean) => void
   updateProfile: (p: Partial<Profile>) => void
   completeOnboarding: () => void
   resetAll: () => void
@@ -33,9 +35,11 @@ export const useSettings = create<SettingsState>()(
   persist(
     (set) => ({
       theme: 'system',
+      sound: true,
       onboarded: false,
       profile: defaultProfile,
       setTheme: (theme) => set({ theme }),
+      setSound: (sound) => set({ sound }),
       updateProfile: (p) => set((s) => ({ profile: { ...s.profile, ...p } })),
       completeOnboarding: () => set({ onboarded: true }),
       resetAll: () => set({ theme: 'system', onboarded: false, profile: defaultProfile }),

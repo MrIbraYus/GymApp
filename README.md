@@ -3,7 +3,7 @@
 Premium installable PWA fitness companion (React + TypeScript + Vite + Tailwind + Framer Motion).
 Planned backend: Supabase. Planned hosting: GitHub Pages (`/GymApp/`).
 
-## Status: Milestone 1 of 9 complete
+## Status: Milestone 1 complete · exercise library, video player & workout player added (parts of M2/M4)
 
 | # | Milestone | Status |
 |---|-----------|--------|
@@ -40,3 +40,15 @@ NODE_PATH=$(npm root -g) node scripts/make-icons.mjs   # regenerate PWA icons (n
 
 ## Install on iPhone
 Open the deployed URL in Safari → Share → **Add to Home Screen**. Web Push on iOS (16.4+) only works for the installed Home Screen app.
+
+
+## Exercise videos (Coach Aibee) – video-based demonstrations
+The 3D-character approach was dropped (scripts archived in `blender/`). Exercise demos are **pre-produced MP4/WebM clips** of Coach Aibee.
+**No clips exist yet** – the app shows an honest "demo video coming soon" state plus written start/finish positions for each exercise.
+- Catalogue is data-driven: `public/data/exercises.json` + `public/data/routines.json` (edit/replace without touching code; later mirrored by Supabase tables).
+- Drop real clips into `public/videos/exercises/<exercise-id>.mp4|.webm` (+ `posters/<id>.jpg`) – see `public/videos/exercises/README.md` for encoding specs.
+- `ExerciseVideo` component: muted, looping, `playsInline`, poster while loading, plays only when visible, pauses when the tab is hidden or reduced-motion is on, static fallback on error. No sound, no GIF.
+- Workout player (`/play/:routineId`, or `/play/ex:<exerciseId>` for a single exercise): exercise N of M, target reps/duration, set tracker, rep stepper, timed-set countdown, rest timer (+15 s / skip), pause/resume, previous/next/skip/restart, end-with-confirmation, summary with private notes. **A workout is only saved when you tap "Save workout"** (idempotent by id).
+- Logic lives in `src/lib/workoutSession.ts` (pure reducer, unit-tested). Sound effects are synthesized with Web Audio (toggle in Profile); no music is bundled – a licensed/royalty-free soundtrack would need to be supplied.
+- Tested: unit tests (`npm test`), and a headless-Chromium iPhone-14 run of search → filter → detail → player → rest → pause → complete → save, both with no videos (fallback) and with a synthetic test clip kept outside the repo (video path: muted, loop, inline, poster).
+- Not done yet: offline caching of videos (planned with the PWA milestone), custom routine builder/planner, Supabase-backed catalogue.

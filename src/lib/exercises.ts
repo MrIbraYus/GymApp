@@ -1,0 +1,62 @@
+import { useEffect, useState } from 'react'
+
+export type Difficulty = 'beginner' | 'intermediate' | 'advanced'
+export interface ExerciseVideo { mp4?: string; webm?: string; poster?: string }
+export interface Exercise {
+  id: string; name: string; category: string; muscles: string[]; equipment: string[]
+  difficulty: Difficulty; type: 'reps' | 'time'
+  defaultSets: number; defaultReps?: number; defaultSeconds?: number; restSeconds: number
+  summary: string; startPosition: string; movement: string; finishPosition: string
+  instructions: string[]; safety: string[]; modifications: string[]
+  video?: ExerciseVideo; tags: string[]
+}
+export interface RoutineItem { exerciseId: string; sets: number; reps?: number; seconds?: number; rest: number }
+export interface Routine { id: string; name: string; level: Difficulty; description: string; items: RoutineItem[] }
+
+const BASE = import.meta.env.BASE_URL
+/** Resolve a catalogue-relative asset path (e.g. "videos/exercises/squats.mp4") against the deploy base. */
+export const asset = (p?: string) => (p ? (/^(https?:)?\/\//.test(p) ? p : BASE + p.replace(/^\//, '')) : undefined)
+
+// ---- catalogue loading: JSON served as static data (later: Supabase tables with the same shape).
+// Network first so edits show without a rebuild; last good copy is kept in localStorage for offline use.
+async function loadJson<T>(file: string, key: string): Promise<T> {
+  try {
+    const r = await fetch(`${BASE}data/${file}`, { cache: 'no-cache' })
+    if (!r.ok) throw new Error(String(r.status))
+    const j = await r.json(); try { localStorage.setItem(key, JSON.stringify(j)) } catch { /* quota */ }
+    return j as T
+  } catch (e) {
+    const c = localStorage.getItem(key); if (c) return JSON.parse(c) as T
+    throw e
+  }
+}
+let catalogue: Promise<{ exercises: Exercise[]; routines: Routine[] }> | null = null
+export function loadCatalogue() {
+  catalogue ??= Promise.all([
+    loadJson<{ exercises: Exercise[] }>('exercises.json', 'fitr-exercises'),
+    loadJson<{ routines: Routine[] }>('routines.json', 'fitr-routines'),
+  ]).then(([a, b]) => ({ exercises: a.exercises, routines: b.routines })).catch((e) => { catalogue = null; throw e })
+  return catalogue
+}
+export function useCatalogue() {
+  const [state, set] = useState<{ status: 'loading' | 'ready' | 'error'; exercises: Exercise[]; routines: Routine[] }>({ status: 'loading', exercises: [], routines: [] })
+  const [n, setN] = useState(0)
+  useEffect(() => {
+    let live = true
+    loadCatalogue().then((c) => live && set({ status: 'ready', ...c })).catch(() => live && set((s) => ({ ...s, status: 'error' })))
+    return () => { live = false }
+  }, [n])
+  return { ...state, retry: () => setN((x) => x + 1) }
+}
+
+export interface Filters { q: string; category: string; difficulty: string; equipment: string }
+export function filterExercises(list: Exercise[], f: Filters, favourites?: string[], onlyFav = false) {
+  const q = f.q.trim().toLowerCase()
+  return list.filter((e) =>
+    (!q || [e.name, e.category, e.summary, ...e.muscles, ...e.tags].join(' ').toLowerCase().includes(q)) &&
+    (!f.category || e.category === f.category) && (!f.difficulty || e.difficulty === f.difficulty) &&
+    (!f.equipment || (f.equipment === 'None' ? e.equipment.includes('None') : e.equipment.includes(f.equipment))) &&
+    (!onlyFav || favourites?.includes(e.id)))
+}
+export const targetLabel = (i: { reps?: number; seconds?: number; sets: number }) =>
+  i.reps ? `${i.sets} × ${i.reps} reps` : `${i.sets} × ${i.seconds}s`

@@ -35,8 +35,7 @@ class Grid:
         elif op == 'intersect': s.F[sl] = smax(s.F[sl], d, k)
         return s
     def mesh(s, level=0.0):
-        v, f, n, _ = measure.marching_cubes(s.F, level, spacing=(s.h,) * 3, allow_degenerate=False)
-        return (v + s.lo).astype(np.float32), f.astype(np.int32)
+        return mesh_of(s.F, s.lo, s.h, level)
 
 # ---------------- primitives (return fns). `sym=True` mirrors across x=0 (uses |x|)
 def _x(X, sym): return np.abs(X) if sym else X
@@ -75,3 +74,9 @@ def noise_field(shape, sigma, amp, seed=1):
     rng = np.random.default_rng(seed)
     f = ndimage.gaussian_filter(rng.standard_normal(shape).astype(np.float32), sigma)
     f /= (f.std() + 1e-9); return f * amp
+
+def mesh_of(F, lo, h, level=0.0):
+    """Marching cubes with a closed border (pad with 'outside') so every mesh is watertight."""
+    P = np.pad(F, 1, constant_values=1.0)
+    v, f, n, _ = measure.marching_cubes(P, level, spacing=(h,) * 3, allow_degenerate=False)
+    return (v + np.array(lo) - h).astype(np.float32), f.astype(np.int32)

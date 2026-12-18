@@ -1,0 +1,181 @@
+{
+ "version": 1,
+ "routines": [
+  {
+   "id": "beginner-full-body",
+   "name": "Beginner Full Body",
+   "level": "beginner",
+   "description": "A balanced, gentle session. Two to three times a week with rest days between.",
+   "items": [
+    {
+     "exerciseId": "jumping-jacks",
+     "sets": 2,
+     "seconds": 30,
+     "rest": 30
+    },
+    {
+     "exerciseId": "squats",
+     "sets": 3,
+     "reps": 10,
+     "rest": 60
+    },
+    {
+     "exerciseId": "glute-bridge",
+     "sets": 3,
+     "reps": 12,
+     "rest": 45
+    },
+    {
+     "exerciseId": "bird-dog",
+     "sets": 2,
+     "reps": 8,
+     "rest": 30
+    },
+    {
+     "exerciseId": "plank",
+     "sets": 2,
+     "seconds": 20,
+     "rest": 45
+    },
+    {
+     "exerciseId": "hamstring-stretch",
+     "sets": 1,
+     "seconds": 30,
+     "rest": 15
+    }
+   ]
+  },
+  {
+   "id": "upper-body-basics",
+   "name": "Upper Body Basics",
+   "level": "intermediate",
+   "description": "Push and pull strength with dumbbells.",
+   "items": [
+    {
+     "exerciseId": "jumping-jacks",
+     "sets": 1,
+     "seconds": 30,
+     "rest": 20
+    },
+    {
+     "exerciseId": "push-ups",
+     "sets": 3,
+     "reps": 8,
+     "rest": 60
+    },
+    {
+     "exerciseId": "dumbbell-rows",
+     "sets": 3,
+     "reps": 10,
+     "rest": 60
+    },
+    {
+     "exerciseId": "shoulder-press",
+     "sets": 3,
+     "reps": 10,
+     "rest": 75
+    },
+    {
+     "exerciseId": "bicep-curls",
+     "sets": 2,
+     "reps": 12,
+     "rest": 45
+    },
+    {
+     "exerciseId": "cross-body-shoulder-stretch",
+     "sets": 1,
+     "seconds": 30,
+     "rest": 15
+    }
+   ]
+  },
+  {
+   "id": "legs-and-core",
+   "name": "Legs & Core",
+   "level": "intermediate",
+   "description": "Lower-body strength and trunk stability.",
+   "items": [
+    {
+     "exerciseId": "cat-cow",
+     "sets": 1,
+     "seconds": 40,
+     "rest": 15
+    },
+    {
+     "exerciseId": "squats",
+     "sets": 3,
+     "reps": 12,
+     "rest": 60
+    },
+    {
+     "exerciseId": "lunges",
+     "sets": 3,
+     "reps": 10,
+     "rest": 60
+    },
+    {
+     "exerciseId": "glute-bridge",
+     "sets": 3,
+     "reps": 12,
+     "rest": 45
+    },
+    {
+     "exerciseId": "leg-raises",
+     "sets": 3,
+     "reps": 10,
+     "rest": 45
+    },
+    {
+     "exerciseId": "plank",
+     "sets": 3,
+     "seconds": 30,
+     "rest": 45
+    },
+    {
+     "exerciseId": "quad-stretch",
+     "sets": 1,
+     "seconds": 30,
+     "rest": 15
+    }
+   ]
+  },
+  {
+   "id": "mobility-reset",
+   "name": "Mobility Reset",
+   "level": "beginner",
+   "description": "A calm 10-minute session for recovery days.",
+   "items": [
+    {
+     "exerciseId": "cat-cow",
+     "sets": 2,
+     "seconds": 40,
+     "rest": 15
+    },
+    {
+     "exerciseId": "bird-dog",
+     "sets": 2,
+     "reps": 8,
+     "rest": 20
+    },
+    {
+     "exerciseId": "hamstring-stretch",
+     "sets": 1,
+     "seconds": 30,
+     "rest": 10
+    },
+    {
+     "exerciseId": "quad-stretch",
+     "sets": 1,
+     "seconds": 30,
+     "rest": 10
+    },
+    {
+     "exerciseId": "cross-body-shoulder-stretch",
+     "sets": 1,
+     "seconds": 30,
+     "rest": 10
+    }
+   ]
+  }
+ ]
+}

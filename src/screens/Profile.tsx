@@ -9,7 +9,7 @@ import { Screen } from './Screen'
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
 export function Profile() {
-  const { profile, updateProfile, theme, setTheme, resetAll } = useSettings()
+  const { profile, updateProfile, theme, setTheme, resetAll, sound, setSound } = useSettings()
   const [confirm, setConfirm] = useState(false)
   return (
     <Screen title="Profile" subtitle="Settings are saved on this device">
@@ -31,6 +31,10 @@ export function Profile() {
       <Card className="mb-4 p-5">
         <p className="mb-3 font-bold">Appearance</p>
         <Segmented label="Theme" value={theme} onChange={setTheme} options={[{ id: 'dark', label: 'Dark' }, { id: 'light', label: 'Light' }, { id: 'system', label: 'System' }]} />
+      </Card>
+      <Card className="mb-4 flex items-center justify-between p-5">
+        <div><p className="font-bold">Sound effects</p><p className="text-sm text-muted">Timer beeps and completion chimes</p></div>
+        <input aria-label="Sound effects" type="checkbox" checked={sound} onChange={(e) => setSound(e.target.checked)} className="h-6 w-11 accent-[rgb(var(--accent))]" />
       </Card>
       <Card className="p-5">
         <p className="font-bold">Data</p>

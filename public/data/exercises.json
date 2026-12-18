@@ -1,0 +1,655 @@
+{
+ "version": 1,
+ "exercises": [
+  {
+   "id": "squats",
+   "name": "Bodyweight Squat",
+   "category": "Legs",
+   "muscles": [
+    "Quadriceps",
+    "Glutes",
+    "Hamstrings",
+    "Core"
+   ],
+   "equipment": [
+    "None"
+   ],
+   "difficulty": "beginner",
+   "type": "reps",
+   "defaultSets": 3,
+   "restSeconds": 60,
+   "summary": "A foundational lower-body movement that builds leg strength and hip mobility.",
+   "startPosition": "Stand tall with feet about shoulder-width apart, toes turned out slightly, chest up.",
+   "movement": "Sit your hips back and down while your knees track in line with your toes, keeping your heels on the floor and your back neutral.",
+   "finishPosition": "Lower until your thighs are about parallel to the floor (or as deep as you can control), then drive through your whole foot to stand.",
+   "instructions": [
+    "Brace your core and keep your chest proud.",
+    "Push your hips back first, then bend the knees.",
+    "Keep your knees pointing the same way as your toes.",
+    "Breathe in on the way down, out on the way up."
+   ],
+   "safety": [
+    "Stop if you feel sharp knee, hip or back pain.",
+    "Keep your heels flat; do not let your knees cave inward.",
+    "Only go as deep as you can with a neutral spine."
+   ],
+   "modifications": [
+    "Squat to a chair or box to limit depth.",
+    "Hold a sturdy surface for balance."
+   ],
+   "video": {
+    "mp4": "videos/exercises/squats.mp4",
+    "webm": "videos/exercises/squats.webm",
+    "poster": "videos/exercises/posters/squats.jpg"
+   },
+   "tags": [
+    "lower body",
+    "strength"
+   ],
+   "defaultReps": 12
+  },
+  {
+   "id": "push-ups",
+   "name": "Push-up",
+   "category": "Chest",
+   "muscles": [
+    "Chest",
+    "Triceps",
+    "Front shoulders",
+    "Core"
+   ],
+   "equipment": [
+    "None"
+   ],
+   "difficulty": "intermediate",
+   "type": "reps",
+   "defaultSets": 3,
+   "restSeconds": 60,
+   "summary": "A classic upper-body push that also trains your core and shoulder stability.",
+   "startPosition": "High plank: hands slightly wider than shoulders under your shoulders, body in one straight line from head to heels.",
+   "movement": "Bend your elbows at roughly 45° from your torso and lower your chest toward the floor with your core and glutes tight.",
+   "finishPosition": "Press the floor away until your arms are straight, keeping your hips from sagging or piking.",
+   "instructions": [
+    "Spread your fingers and grip the floor.",
+    "Keep your neck long, gaze slightly ahead of your hands.",
+    "Keep elbows angled back, not flared out wide.",
+    "Move with control on the way down."
+   ],
+   "safety": [
+    "Stop if you feel shoulder, wrist or lower-back pain.",
+    "Do not let your hips sag; reduce difficulty instead of losing form."
+   ],
+   "modifications": [
+    "Incline push-up with hands on a bench or sturdy table.",
+    "Knee push-up with a straight line from knees to head."
+   ],
+   "video": {
+    "mp4": "videos/exercises/push-ups.mp4",
+    "webm": "videos/exercises/push-ups.webm",
+    "poster": "videos/exercises/posters/push-ups.jpg"
+   },
+   "tags": [
+    "upper body",
+    "strength"
+   ],
+   "defaultReps": 10
+  },
+  {
+   "id": "lunges",
+   "name": "Reverse Lunge",
+   "category": "Legs",
+   "muscles": [
+    "Quadriceps",
+    "Glutes",
+    "Hamstrings"
+   ],
+   "equipment": [
+    "None"
+   ],
+   "difficulty": "beginner",
+   "type": "reps",
+   "defaultSets": 3,
+   "restSeconds": 60,
+   "summary": "A single-leg strength exercise that improves balance and leg control.",
+   "startPosition": "Stand tall with feet hip-width apart and hands on hips or at your sides.",
+   "movement": "Step one foot back and lower until both knees are bent about 90°, front shin roughly vertical and torso upright.",
+   "finishPosition": "Push through the front foot to return to standing, then repeat on the other leg.",
+   "instructions": [
+    "Take a long enough step so your front knee stays over the ankle.",
+    "Keep your torso tall and core braced.",
+    "Lower under control; lightly touch the back knee toward the floor.",
+    "Alternate legs each rep."
+   ],
+   "safety": [
+    "Stop if you feel knee pain.",
+    "Hold a wall or chair if your balance is unsteady."
+   ],
+   "modifications": [
+    "Use a shorter range of motion.",
+    "Hold a stable support for balance."
+   ],
+   "video": {
+    "mp4": "videos/exercises/lunges.mp4",
+    "webm": "videos/exercises/lunges.webm",
+    "poster": "videos/exercises/posters/lunges.jpg"
+   },
+   "tags": [
+    "lower body",
+    "balance"
+   ],
+   "defaultReps": 10
+  },
+  {
+   "id": "plank",
+   "name": "Forearm Plank",
+   "category": "Core",
+   "muscles": [
+    "Abdominals",
+    "Obliques",
+    "Glutes",
+    "Shoulders"
+   ],
+   "equipment": [
+    "None"
+   ],
+   "difficulty": "beginner",
+   "type": "time",
+   "defaultSets": 3,
+   "restSeconds": 45,
+   "summary": "An isometric hold that builds trunk endurance and posture.",
+   "startPosition": "Forearms on the floor with elbows under your shoulders, legs extended, toes tucked.",
+   "movement": "Hold a straight line from head to heels, ribs down, glutes and thighs lightly squeezed.",
+   "finishPosition": "Maintain steady breathing for the full time, then lower your knees to rest.",
+   "instructions": [
+    "Press the floor away to keep your shoulder blades wide.",
+    "Do not let your lower back sag or hips pike.",
+    "Breathe steadily; do not hold your breath.",
+    "End the set when form fades."
+   ],
+   "safety": [
+    "Stop if you feel lower-back or shoulder pain.",
+    "Rest as soon as your hips drop."
+   ],
+   "modifications": [
+    "Plank on your knees.",
+    "Raise your forearms onto a bench for an incline plank."
+   ],
+   "video": {
+    "mp4": "videos/exercises/plank.mp4",
+    "webm": "videos/exercises/plank.webm",
+    "poster": "videos/exercises/posters/plank.jpg"
+   },
+   "tags": [
+    "core",
+    "isometric"
+   ],
+   "defaultSeconds": 30
+  },
+  {
+   "id": "jumping-jacks",
+   "name": "Jumping Jacks",
+   "category": "Cardio",
+   "muscles": [
+    "Calves",
+    "Glutes",
+    "Shoulders",
+    "Cardiovascular system"
+   ],
+   "equipment": [
+    "None"
+   ],
+   "difficulty": "beginner",
+   "type": "time",
+   "defaultSets": 3,
+   "restSeconds": 45,
+   "summary": "A light full-body cardio move that raises your heart rate and warms you up.",
+   "startPosition": "Stand tall with feet together and arms by your sides.",
+   "movement": "Jump your feet apart while sweeping your arms overhead, then jump back to the start with soft knees.",
+   "finishPosition": "Land softly on the balls of your feet and keep a steady rhythm.",
+   "instructions": [
+    "Land softly with your knees slightly bent.",
+    "Keep your core gently braced.",
+    "Find a rhythm you can breathe through."
+   ],
+   "safety": [
+    "Skip or modify if you have joint pain or are unwell.",
+    "Wear supportive shoes and use a non-slip surface."
+   ],
+   "modifications": [
+    "Step-out jacks: step one foot out at a time without jumping."
+   ],
+   "video": {
+    "mp4": "videos/exercises/jumping-jacks.mp4",
+    "webm": "videos/exercises/jumping-jacks.webm",
+    "poster": "videos/exercises/posters/jumping-jacks.jpg"
+   },
+   "tags": [
+    "cardio",
+    "warm-up"
+   ],
+   "defaultSeconds": 30
+  },
+  {
+   "id": "bicep-curls",
+   "name": "Dumbbell Bicep Curl",
+   "category": "Arms",
+   "muscles": [
+    "Biceps",
+    "Forearms"
+   ],
+   "equipment": [
+    "Dumbbells"
+   ],
+   "difficulty": "beginner",
+   "type": "reps",
+   "defaultSets": 3,
+   "restSeconds": 60,
+   "summary": "An isolation exercise for the front of the upper arm.",
+   "startPosition": "Stand tall holding a dumbbell in each hand, arms by your sides, palms facing forward, elbows close to your ribs.",
+   "movement": "Bend your elbows to curl the weights toward your shoulders without swinging your torso or moving your upper arms.",
+   "finishPosition": "Squeeze at the top, then lower the weights slowly until your arms are straight again.",
+   "instructions": [
+    "Choose a weight you can lift with control.",
+    "Keep elbows pinned near your sides.",
+    "Avoid leaning back or swinging.",
+    "Lower for about two seconds."
+   ],
+   "safety": [
+    "Stop if you feel elbow or wrist pain.",
+    "Do not use momentum to lift a weight that is too heavy."
+   ],
+   "modifications": [
+    "Use lighter weights or a resistance band.",
+    "Seated curls to avoid swinging."
+   ],
+   "video": {
+    "mp4": "videos/exercises/bicep-curls.mp4",
+    "webm": "videos/exercises/bicep-curls.webm",
+    "poster": "videos/exercises/posters/bicep-curls.jpg"
+   },
+   "tags": [
+    "arms",
+    "strength"
+   ],
+   "defaultReps": 12
+  },
+  {
+   "id": "glute-bridge",
+   "name": "Glute Bridge",
+   "category": "Legs",
+   "muscles": [
+    "Glutes",
+    "Hamstrings",
+    "Core"
+   ],
+   "equipment": [
+    "None"
+   ],
+   "difficulty": "beginner",
+   "type": "reps",
+   "defaultSets": 3,
+   "restSeconds": 45,
+   "summary": "A gentle hip-extension exercise that strengthens the glutes and supports the lower back.",
+   "startPosition": "Lie on your back with knees bent, feet flat hip-width apart, arms by your sides.",
+   "movement": "Press through your heels and lift your hips until your body forms a line from shoulders to knees.",
+   "finishPosition": "Squeeze your glutes at the top, then lower slowly with control.",
+   "instructions": [
+    "Keep your ribs down; do not over-arch your back.",
+    "Push through your whole foot.",
+    "Pause briefly at the top."
+   ],
+   "safety": [
+    "Stop if you feel lower-back or hamstring cramping."
+   ],
+   "modifications": [
+    "Shorter range of motion.",
+    "Add a mini band above the knees to progress."
+   ],
+   "video": {
+    "mp4": "videos/exercises/glute-bridge.mp4",
+    "webm": "videos/exercises/glute-bridge.webm",
+    "poster": "videos/exercises/posters/glute-bridge.jpg"
+   },
+   "tags": [
+    "glutes",
+    "beginner"
+   ],
+   "defaultReps": 12
+  },
+  {
+   "id": "dumbbell-rows",
+   "name": "One-Arm Dumbbell Row",
+   "category": "Back",
+   "muscles": [
+    "Lats",
+    "Upper back",
+    "Biceps"
+   ],
+   "equipment": [
+    "Dumbbell",
+    "Bench"
+   ],
+   "difficulty": "beginner",
+   "type": "reps",
+   "defaultSets": 3,
+   "restSeconds": 60,
+   "summary": "A pulling exercise for the upper back and lats.",
+   "startPosition": "One hand and knee on a bench, other foot on the floor, back flat, dumbbell hanging from your free hand.",
+   "movement": "Pull the dumbbell toward your hip by driving your elbow back, keeping your torso still.",
+   "finishPosition": "Pause with your shoulder blade squeezed, then lower until your arm is straight.",
+   "instructions": [
+    "Keep your spine neutral and neck long.",
+    "Lead with the elbow, not the hand.",
+    "Avoid twisting your torso."
+   ],
+   "safety": [
+    "Stop if you feel back or shoulder pain.",
+    "Use a weight you can control without jerking."
+   ],
+   "modifications": [
+    "Lighter weight.",
+    "Use a resistance band anchored low."
+   ],
+   "video": {
+    "mp4": "videos/exercises/dumbbell-rows.mp4",
+    "webm": "videos/exercises/dumbbell-rows.webm",
+    "poster": "videos/exercises/posters/dumbbell-rows.jpg"
+   },
+   "tags": [
+    "back",
+    "strength"
+   ],
+   "defaultReps": 10
+  },
+  {
+   "id": "shoulder-press",
+   "name": "Dumbbell Shoulder Press",
+   "category": "Shoulders",
+   "muscles": [
+    "Shoulders",
+    "Triceps",
+    "Upper chest"
+   ],
+   "equipment": [
+    "Dumbbells"
+   ],
+   "difficulty": "intermediate",
+   "type": "reps",
+   "defaultSets": 3,
+   "restSeconds": 75,
+   "summary": "An overhead press that builds shoulder strength.",
+   "startPosition": "Stand or sit tall with dumbbells at shoulder height, palms forward, core braced.",
+   "movement": "Press the weights overhead until your arms are nearly straight without arching your lower back.",
+   "finishPosition": "Lower with control back to shoulder height.",
+   "instructions": [
+    "Brace your abs and keep ribs down.",
+    "Press slightly forward of your ears, not behind your head.",
+    "Avoid shrugging your shoulders to your ears."
+   ],
+   "safety": [
+    "Stop if you feel shoulder pinching or neck pain.",
+    "Do not arch your lower back to press."
+   ],
+   "modifications": [
+    "Seated with back support.",
+    "Lighter weights or one arm at a time."
+   ],
+   "video": {
+    "mp4": "videos/exercises/shoulder-press.mp4",
+    "webm": "videos/exercises/shoulder-press.webm",
+    "poster": "videos/exercises/posters/shoulder-press.jpg"
+   },
+   "tags": [
+    "shoulders",
+    "strength"
+   ],
+   "defaultReps": 10
+  },
+  {
+   "id": "leg-raises",
+   "name": "Lying Leg Raise",
+   "category": "Core",
+   "muscles": [
+    "Lower abdominals",
+    "Hip flexors"
+   ],
+   "equipment": [
+    "None"
+   ],
+   "difficulty": "intermediate",
+   "type": "reps",
+   "defaultSets": 3,
+   "restSeconds": 45,
+   "summary": "A lower-abdominal exercise performed on your back.",
+   "startPosition": "Lie on your back with legs straight and hands under your hips; press your lower back gently toward the floor.",
+   "movement": "Raise your legs together until they are vertical, keeping your lower back in contact with the floor.",
+   "finishPosition": "Lower slowly until your feet hover just above the floor.",
+   "instructions": [
+    "Move slowly and avoid swinging.",
+    "Bend your knees if your lower back lifts.",
+    "Breathe out as you lift."
+   ],
+   "safety": [
+    "Stop if you feel lower-back pain."
+   ],
+   "modifications": [
+    "Bent-knee raises.",
+    "Single-leg raises."
+   ],
+   "video": {
+    "mp4": "videos/exercises/leg-raises.mp4",
+    "webm": "videos/exercises/leg-raises.webm",
+    "poster": "videos/exercises/posters/leg-raises.jpg"
+   },
+   "tags": [
+    "core"
+   ],
+   "defaultReps": 10
+  },
+  {
+   "id": "bird-dog",
+   "name": "Bird Dog",
+   "category": "Core",
+   "muscles": [
+    "Core",
+    "Glutes",
+    "Lower back",
+    "Shoulders"
+   ],
+   "equipment": [
+    "None"
+   ],
+   "difficulty": "beginner",
+   "type": "reps",
+   "defaultSets": 2,
+   "restSeconds": 30,
+   "summary": "A controlled balance exercise that trains spinal stability.",
+   "startPosition": "Start on hands and knees, wrists under shoulders, knees under hips, back flat.",
+   "movement": "Extend the opposite arm and leg until they are in line with your torso without rotating your hips.",
+   "finishPosition": "Pause, return with control, and switch sides.",
+   "instructions": [
+    "Keep hips level as if balancing a cup on your back.",
+    "Reach long rather than high.",
+    "Move slowly."
+   ],
+   "safety": [
+    "Stop if you feel back or wrist pain."
+   ],
+   "modifications": [
+    "Lift only the arm or only the leg."
+   ],
+   "video": {
+    "mp4": "videos/exercises/bird-dog.mp4",
+    "webm": "videos/exercises/bird-dog.webm",
+    "poster": "videos/exercises/posters/bird-dog.jpg"
+   },
+   "tags": [
+    "core",
+    "mobility"
+   ],
+   "defaultReps": 8
+  },
+  {
+   "id": "cat-cow",
+   "name": "Cat-Cow",
+   "category": "Mobility",
+   "muscles": [
+    "Spine",
+    "Core"
+   ],
+   "equipment": [
+    "None"
+   ],
+   "difficulty": "beginner",
+   "type": "time",
+   "defaultSets": 2,
+   "restSeconds": 20,
+   "summary": "A gentle flowing movement that mobilises the spine.",
+   "startPosition": "On hands and knees, wrists under shoulders, knees under hips.",
+   "movement": "Inhale and let your belly drop as you lift your chest and tailbone (cow); exhale and round your spine toward the ceiling (cat).",
+   "finishPosition": "Flow slowly between both positions, matching your breath.",
+   "instructions": [
+    "Move within a comfortable range.",
+    "Let your head follow the movement of your spine.",
+    "Breathe slowly."
+   ],
+   "safety": [
+    "Skip any range that is painful."
+   ],
+   "modifications": [
+    "Do the movement seated in a chair."
+   ],
+   "video": {
+    "mp4": "videos/exercises/cat-cow.mp4",
+    "webm": "videos/exercises/cat-cow.webm",
+    "poster": "videos/exercises/posters/cat-cow.jpg"
+   },
+   "tags": [
+    "mobility",
+    "warm-up"
+   ],
+   "defaultSeconds": 40
+  },
+  {
+   "id": "hamstring-stretch",
+   "name": "Standing Hamstring Stretch",
+   "category": "Stretching",
+   "muscles": [
+    "Hamstrings",
+    "Calves"
+   ],
+   "equipment": [
+    "None"
+   ],
+   "difficulty": "beginner",
+   "type": "time",
+   "defaultSets": 2,
+   "restSeconds": 15,
+   "summary": "A gentle stretch for the back of the thigh.",
+   "startPosition": "Stand and place one heel slightly forward with the toes lifted and the knee soft.",
+   "movement": "Hinge forward from your hips with a long spine until you feel a mild stretch behind the thigh.",
+   "finishPosition": "Hold steadily, breathe slowly and switch legs.",
+   "instructions": [
+    "Keep your back long, not rounded.",
+    "Stretch to mild tension, never pain.",
+    "Do not bounce."
+   ],
+   "safety": [
+    "Stop if you feel sharp pain, numbness or tingling."
+   ],
+   "modifications": [
+    "Rest your heel on a low step; bend the knee a little more."
+   ],
+   "video": {
+    "mp4": "videos/exercises/hamstring-stretch.mp4",
+    "webm": "videos/exercises/hamstring-stretch.webm",
+    "poster": "videos/exercises/posters/hamstring-stretch.jpg"
+   },
+   "tags": [
+    "stretch",
+    "cooldown"
+   ],
+   "defaultSeconds": 30
+  },
+  {
+   "id": "cross-body-shoulder-stretch",
+   "name": "Cross-Body Shoulder Stretch",
+   "category": "Stretching",
+   "muscles": [
+    "Rear shoulder",
+    "Upper back"
+   ],
+   "equipment": [
+    "None"
+   ],
+   "difficulty": "beginner",
+   "type": "time",
+   "defaultSets": 2,
+   "restSeconds": 15,
+   "summary": "A simple stretch for the back of the shoulder.",
+   "startPosition": "Stand tall and bring one arm across your chest at shoulder height.",
+   "movement": "Use the opposite hand to gently hold the arm just above the elbow, keeping both shoulders relaxed.",
+   "finishPosition": "Hold, breathe, and switch arms.",
+   "instructions": [
+    "Keep your shoulders down away from your ears.",
+    "Apply gentle pressure only."
+   ],
+   "safety": [
+    "Ease off if you feel pinching in the shoulder."
+   ],
+   "modifications": [
+    "Hold the arm lower, at your belly height."
+   ],
+   "video": {
+    "mp4": "videos/exercises/cross-body-shoulder-stretch.mp4",
+    "webm": "videos/exercises/cross-body-shoulder-stretch.webm",
+    "poster": "videos/exercises/posters/cross-body-shoulder-stretch.jpg"
+   },
+   "tags": [
+    "stretch",
+    "shoulders"
+   ],
+   "defaultSeconds": 30
+  },
+  {
+   "id": "quad-stretch",
+   "name": "Standing Quad Stretch",
+   "category": "Stretching",
+   "muscles": [
+    "Quadriceps",
+    "Hip flexors"
+   ],
+   "equipment": [
+    "None"
+   ],
+   "difficulty": "beginner",
+   "type": "time",
+   "defaultSets": 2,
+   "restSeconds": 15,
+   "summary": "A stretch for the front of the thigh.",
+   "startPosition": "Stand tall, holding a wall or chair for balance.",
+   "movement": "Bend one knee and hold your ankle (or a towel looped around it) behind you with knees close together.",
+   "finishPosition": "Gently squeeze your glute and hold, then switch legs.",
+   "instructions": [
+    "Keep your hips tucked and torso tall.",
+    "Do not pull the heel hard into the glute."
+   ],
+   "safety": [
+    "Stop if you feel knee pain."
+   ],
+   "modifications": [
+    "Loop a towel around the ankle."
+   ],
+   "video": {
+    "mp4": "videos/exercises/quad-stretch.mp4",
+    "webm": "videos/exercises/quad-stretch.webm",
+    "poster": "videos/exercises/posters/quad-stretch.jpg"
+   },
+   "tags": [
+    "stretch",
+    "cooldown"
+   ],
+   "defaultSeconds": 30
+  }
+ ]
+}

@@ -1,3 +1,5 @@
+import { useNavigate } from 'react-router-dom'
+import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
 import { Icon } from '../components/ui/Icon'
 import { Trainer2D } from '../components/ui/Trainer2D'
@@ -6,10 +8,12 @@ import { Screen } from './Screen'
 
 const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 
+const isTrainingToday = (d: number[]) => d.includes(new Date().getDay())
 function greeting(h: number) { return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening' }
 
 export function Home() {
-  const { profile } = useSettings()
+  const { profile } = useSettings(); const nav = useNavigate()
+  const rec = profile.level === 'beginner' ? 'beginner-full-body' : isTrainingToday(profile.workoutDays) ? 'legs-and-core' : 'mobility-reset'
   const now = new Date()
   const today = now.getDay()
   const isTraining = profile.workoutDays.includes(today)
@@ -20,9 +24,10 @@ export function Home() {
       <Card className="mb-4 overflow-hidden bg-forest/60 p-5">
         <p className="text-xs font-bold uppercase tracking-widest text-accent-ink">Today</p>
         <h2 className="mt-1 text-2xl font-extrabold">{isTraining ? 'Training day' : 'Recovery day'}</h2>
-        <p className="mt-1 text-muted">{isTraining ? 'Your workout library arrives in the next milestone – for now, warm up and move well.'
+        <p className="mt-1 text-muted">{isTraining ? 'Your recommended session is ready whenever you are.'
           : 'Rest is part of the plan. Light walking or stretching is plenty.'}</p>
         {next !== undefined && !isTraining && <p className="mt-3 text-sm font-semibold">Next training day: {DAY[next]}</p>}
+        <Button className="mt-4 w-full" onClick={() => nav(`/play/${isTraining ? rec : 'mobility-reset'}`)}>{isTraining ? 'Quick start workout' : 'Gentle mobility session (optional)'}</Button>
       </Card>
       <Card className="mb-4 flex items-center gap-2 p-5 pr-2">
         <div className="flex-1">
