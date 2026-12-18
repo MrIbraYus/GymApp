@@ -629,7 +629,7 @@
     "mp4": "videos/exercises/cross-body-shoulder-stretch.mp4",
     "webm": "videos/exercises/cross-body-shoulder-stretch.webm",
     "poster": "videos/exercises/posters/cross-body-shoulder-stretch.jpg",
-    "reviewed": false,
+    "reviewed": true,
     "aspect": 1.8,
     "v": "2dcb7306"
    },
