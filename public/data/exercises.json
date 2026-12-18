@@ -187,7 +187,7 @@
     "mp4": "videos/exercises/plank.mp4",
     "webm": "videos/exercises/plank.webm",
     "poster": "videos/exercises/posters/plank.jpg",
-    "reviewed": false,
+    "reviewed": true,
     "aspect": 1.8,
     "v": "19a940c9"
    },
