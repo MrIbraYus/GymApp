@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { cloudEnabled, getSupabase } from '../lib/supabase'
+import { disablePush } from '../lib/push'
 
 interface CloudState {
   ready: boolean; userId: string | null; email: string | null
@@ -34,5 +35,5 @@ export const useCloud = create<CloudState>((set) => ({
     if (error) return error.message
     return data.session ? null : 'CONFIRM' // email confirmation is required by the project: tell the user to check their inbox
   },
-  signOut: async () => { await (await getSupabase())?.auth.signOut(); set({ userId: null, email: null, sync: 'idle', error: null }) },
+  signOut: async () => { await disablePush().catch(() => {}); await (await getSupabase())?.auth.signOut(); set({ userId: null, email: null, sync: 'idle', error: null }) },
 }))

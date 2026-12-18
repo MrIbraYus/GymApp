@@ -30,6 +30,7 @@ export default defineConfig({
       },
       workbox: {
         navigateFallback: `${base}index.html`,
+        importScripts: ['push-sw.js'],
         globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2}'],
         // Exercise clips are cached only when the person downloads them (Profile → Exercise videos offline).
         // Range requests are required for <video> playback from cache on iOS Safari.

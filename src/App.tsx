@@ -16,6 +16,7 @@ import { useSettings } from './store/settings'
 import { useTheme } from './theme/useTheme'
 import { useCloudSync } from './lib/useCloudSync'
 import { AppStatus } from './components/AppStatus'
+import { usePushSync } from './lib/usePushSync'
 
 // secondary screens load on demand to keep the first load fast
 const Planner = lazy(() => import('./screens/Planner').then((m) => ({ default: m.Planner })))
@@ -27,6 +28,7 @@ const Learn = lazy(() => import('./screens/Learn').then((m) => ({ default: m.Lea
 export default function App() {
   useTheme()
   useCloudSync()
+  usePushSync()
   const onboarded = useSettings((s) => s.onboarded)
   const [splash, setSplash] = useState(true)
   useEffect(() => { const t = setTimeout(() => setSplash(false), 1500); return () => clearTimeout(t) }, [])

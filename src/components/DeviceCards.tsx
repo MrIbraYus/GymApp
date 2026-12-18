@@ -7,6 +7,8 @@ import { isIosBrowser, usePwa } from '../lib/pwa'
 import { useCatalogue } from '../lib/exercises'
 import { clearOfflineVideos, offlineStatus, saveVideosOffline, supported } from '../lib/offlineVideos'
 import { useSettings } from '../store/settings'
+import { useCloud } from '../store/cloud'
+import { disablePush, enablePush, getPushState, pushConfigured, showTestNotification, type PushState } from '../lib/push'
 
 /** Install FitR: native prompt where the browser offers one, step-by-step on iPhone, hidden once installed. */
 export function InstallCard() {
@@ -52,6 +54,36 @@ export function OfflineCard() {
   )
 }
 
+const PUSH_HELP: Partial<Record<PushState, string>> = {
+  'needs-install': 'On iPhone, notifications work once FitR is added to your Home Screen. Install it above, then open it from there.',
+  'needs-signin': 'Sign in to your account (above) to get notifications on this device.',
+  denied: 'Notifications are blocked for FitR. Allow them in your phone settings, then come back.',
+  unsupported: 'This browser does not support notifications.',
+}
+
+/** Phone notifications for the reminder. Only shown when this build has cloud sync and a push key configured. */
+function PushRow({ prefs }: { prefs: { enabled: boolean; time: string; days: number[] } }) {
+  const userId = useCloud((s) => s.userId); const [state, setState] = useState<PushState | null>(null)
+  const [busy, setBusy] = useState(false); const [msg, setMsg] = useState<string | null>(null)
+  useEffect(() => { let live = true; void getPushState(!!userId).then((s) => live && setState(s)); return () => { live = false } }, [userId])
+  if (!state || state === 'unconfigured') return null
+  const toggle = async (on: boolean) => {
+    setBusy(true); setMsg(null)
+    try { if (on) setState(await enablePush(prefs)); else { await disablePush(); setState('off') } } catch (e) { setMsg(e instanceof Error ? e.message : 'Something went wrong.') }
+    setBusy(false)
+  }
+  const help = PUSH_HELP[state]
+  return (
+    <div className="mt-5 border-t pt-4">
+      <div className="flex items-center justify-between"><div><p className="font-bold">Phone notification</p><p className="text-sm text-muted">Sent at your reminder time on training days</p></div>
+        <Switch label="Phone notification" checked={state === 'on'} onChange={(v) => void toggle(v)} disabled={busy || !!help} /></div>
+      {help && <p className="mt-2 text-xs text-muted">{help}</p>}
+      {msg && <p role="alert" className="mt-2 text-xs text-danger">{msg}</p>}
+      {state === 'on' && <Button variant="soft" className="mt-3" onClick={() => void showTestNotification().catch((e) => setMsg(e instanceof Error ? e.message : 'Could not show it.'))}>Show a test notification</Button>}
+    </div>
+  )
+}
+
 /** Reminder settings. Honest about delivery: the reminder shows inside FitR when you open it. */
 export function RemindersCard() {
   const { profile, updateProfile } = useSettings(); const r = profile.reminder
@@ -62,7 +94,8 @@ export function RemindersCard() {
         <Switch label="Workout reminder" checked={r.enabled} onChange={(enabled) => updateProfile({ reminder: { ...r, enabled } })} /></div>
       <label className={`mt-4 flex items-center justify-between text-sm font-semibold ${r.enabled ? '' : 'opacity-40'}`}>Remind me after
         <input type="time" disabled={!r.enabled} value={r.time} onChange={(e) => updateProfile({ reminder: { ...r, time: e.target.value } })} className="rounded-xl bg-surface2 px-3 py-2" /></label>
-      <p className="mt-3 text-xs text-muted">The reminder appears at the top of Home when you open FitR after this time on a training day. Phone notifications are not sent.</p>
+      <p className="mt-3 text-xs text-muted">{pushConfigured ? 'It also appears at the top of Home when you open FitR after this time.' : 'The reminder appears at the top of Home when you open FitR after this time on a training day.'}</p>
+      {pushConfigured && r.enabled && <PushRow prefs={{ enabled: r.enabled, time: r.time, days: profile.workoutDays }} />}
     </Card>
   )
 }

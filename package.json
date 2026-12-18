@@ -13,7 +13,8 @@
     "videos:process": "node scripts/videos/process.mjs",
     "videos:check": "node scripts/videos/check.mjs",
     "videos:approve": "node scripts/videos/approve.mjs",
-    "videos:unapprove": "node scripts/videos/approve.mjs"
+    "videos:unapprove": "node scripts/videos/approve.mjs",
+    "push:keys": "node scripts/push-keys.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",

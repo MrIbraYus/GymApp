@@ -31,6 +31,8 @@ jobs:
           # Optional: set these as repository *variables* to enable cloud sync (public anon key only; see supabase/README.md)
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+          # Optional: public VAPID key for phone notifications (the private key is never stored here)
+          VITE_VAPID_PUBLIC_KEY: ${{ vars.VITE_VAPID_PUBLIC_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
