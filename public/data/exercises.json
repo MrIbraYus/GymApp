@@ -327,7 +327,9 @@
     "mp4": "videos/exercises/glute-bridge.mp4",
     "webm": "videos/exercises/glute-bridge.webm",
     "poster": "videos/exercises/posters/glute-bridge.jpg",
-    "reviewed": false
+    "reviewed": false,
+    "aspect": 1.8,
+    "v": "64b571d3"
    },
    "tags": [
     "glutes",
