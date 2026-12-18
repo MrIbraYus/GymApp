@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { isStandalone } from '../lib/pwa'
 import { Card } from '../components/ui/Card'
 import { Chip } from '../components/ui/Chip'
 import { Segmented } from '../components/ui/Segmented'
@@ -16,15 +15,6 @@ function exportData() {
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `fitr-data-${new Date().toISOString().slice(0, 10)}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000)
 }
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
-
-function DisplayInfo() {
-  const [info] = useState(() => {
-    const probe = document.createElement('div'); probe.style.cssText = 'position:fixed;bottom:0;height:env(safe-area-inset-bottom);visibility:hidden'; document.body.appendChild(probe)
-    const inset = Math.round(probe.getBoundingClientRect().height); probe.remove()
-    return `${isStandalone() ? 'Installed app' : 'Browser'} · ${window.innerWidth}×${window.innerHeight} · screen ${screen.width}×${screen.height} · inset ${inset}`
-  })
-  return <p className="mt-2 text-center text-[11px] text-muted">{info}</p>
-}
 
 export function Profile() {
   const { profile, updateProfile, theme, setTheme, resetAll, sound, setSound } = useSettings()
@@ -69,7 +59,6 @@ export function Profile() {
             <Button className="flex-1" onClick={() => { resetAll(); setConfirm(false) }}>Yes, reset</Button></div>
         ) : <Button variant="soft" onClick={() => setConfirm(true)}>Reset app</Button>}
       </Card>
-      <DisplayInfo />
     </Screen>
   )
 }
