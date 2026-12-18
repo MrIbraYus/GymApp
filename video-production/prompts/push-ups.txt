@@ -3,8 +3,8 @@ Coach Aibee, an athletic Black man in his 30s with warm medium-brown skin and a 
 Exercise: Push-up. Side-on profile view, camera at his side at the same distance and height. No equipment. 
 Movement: Side view on a plain studio floor mat. High plank, hands under shoulders, body one straight line head to heels, hips neither sagging nor piking. Elbows bend to about 45 degrees from the torso, chest lowers to a fist-height above the floor, then presses up to straight arms. Neck neutral. ~2 s down, ~1.5 s up.
 
-Setting: A clean, dark charcoal-green photography studio with a seamless backdrop and a soft floor reflection, soft key light from the front-left and a subtle neon-lime rim light from behind. Identical background, lighting and colour grade in every clip.
-Camera: Locked-off tripod camera, no zoom, no pan, no camera shake, eye-level, full body visible from head to feet with hands and feet fully in frame and a little headroom, subject centred, 4:5 portrait framing.
+Setting: A clean, seamless sage-green photography studio: muted mid-tone green backdrop and floor (about #5b7a63) with a soft gradient and a subtle floor horizon, soft even front lighting with gentle shadows, no props. Identical background, lighting and colour grade in every clip (matches the approved squat clip).
+Camera: Locked-off tripod camera, no zoom, no pan, no camera shake, eye-level, full body visible from head to feet with hands and feet fully in frame and a little headroom, subject centred, framing that survives a centre-crop to 4:5 portrait: subject centred horizontally with generous space left and right, so arms and legs never leave the middle 45% of a 16:9 frame.
 Style: Photorealistic, natural skin texture, smooth realistic motion at 24-30 fps, anatomically correct joints and proportions, correct exercise technique.
 Length: about 5 seconds, one smooth looping cycle (end pose = start pose).
 
