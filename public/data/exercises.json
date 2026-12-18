@@ -467,7 +467,7 @@
     "mp4": "videos/exercises/leg-raises.mp4",
     "webm": "videos/exercises/leg-raises.webm",
     "poster": "videos/exercises/posters/leg-raises.jpg",
-    "reviewed": false,
+    "reviewed": true,
     "aspect": 1.8,
     "v": "ff595810"
    },
