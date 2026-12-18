@@ -88,7 +88,7 @@
     "mp4": "videos/exercises/push-ups.mp4",
     "webm": "videos/exercises/push-ups.webm",
     "poster": "videos/exercises/posters/push-ups.jpg",
-    "reviewed": false
+    "reviewed": true
    },
    "tags": [
     "upper body",
