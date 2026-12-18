@@ -422,7 +422,9 @@
     "mp4": "videos/exercises/shoulder-press.mp4",
     "webm": "videos/exercises/shoulder-press.webm",
     "poster": "videos/exercises/posters/shoulder-press.jpg",
-    "reviewed": false
+    "reviewed": false,
+    "aspect": 1.8,
+    "v": "fd5867e2"
    },
    "tags": [
     "shoulders",
