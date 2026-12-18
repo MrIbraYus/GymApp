@@ -375,7 +375,9 @@
     "mp4": "videos/exercises/dumbbell-rows.mp4",
     "webm": "videos/exercises/dumbbell-rows.webm",
     "poster": "videos/exercises/posters/dumbbell-rows.jpg",
-    "reviewed": false
+    "reviewed": false,
+    "aspect": 1.8,
+    "v": "7f1f2a7a"
    },
    "tags": [
     "back",
