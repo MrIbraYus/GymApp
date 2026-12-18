@@ -30,16 +30,18 @@ async function loadJson<T>(file: string, key: string): Promise<T> {
     throw e
   }
 }
-let catalogue: Promise<{ exercises: Exercise[]; routines: Routine[] }> | null = null
+import type { Challenge } from './progress'
+let catalogue: Promise<{ exercises: Exercise[]; routines: Routine[]; challenges: Challenge[] }> | null = null
 export function loadCatalogue() {
   catalogue ??= Promise.all([
     loadJson<{ exercises: Exercise[] }>('exercises.json', 'fitr-exercises'),
     loadJson<{ routines: Routine[] }>('routines.json', 'fitr-routines'),
-  ]).then(([a, b]) => ({ exercises: a.exercises, routines: b.routines })).catch((e) => { catalogue = null; throw e })
+    loadJson<{ challenges: Challenge[] }>('challenges.json', 'fitr-challenges').catch(() => ({ challenges: [] as Challenge[] })), // optional file
+  ]).then(([a, b, c]) => ({ exercises: a.exercises, routines: b.routines, challenges: c.challenges })).catch((e) => { catalogue = null; throw e })
   return catalogue
 }
 export function useCatalogue() {
-  const [state, set] = useState<{ status: 'loading' | 'ready' | 'error'; exercises: Exercise[]; routines: Routine[] }>({ status: 'loading', exercises: [], routines: [] })
+  const [state, set] = useState<{ status: 'loading' | 'ready' | 'error'; exercises: Exercise[]; routines: Routine[]; challenges: Challenge[] }>({ status: 'loading', exercises: [], routines: [], challenges: [] })
   const [n, setN] = useState(0)
   useEffect(() => {
     let live = true

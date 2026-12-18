@@ -6,6 +6,7 @@ import { Trainer2D } from '../components/ui/Trainer2D'
 import { useSettings } from '../store/settings'
 import { useRoutines } from '../lib/useRoutines'
 import { dayStatus, plannedDays } from '../lib/planner'
+import { dayStreaks, levelInfo, totalXp } from '../lib/progress'
 import { useHistory } from '../store/history'
 import { usePlans } from '../store/plans'
 import { Screen } from './Screen'
@@ -23,6 +24,7 @@ export function Home() {
   const today = now.getDay()
   const hasPlan = plannedDays(plan).length > 0
   const todays = dayStatus(plan, now, sessions).map((e) => ({ ...e, r: routines.find((x) => x.id === e.routineId) })).filter((e) => e.r)
+  const ds = dayStreaks(sessions, now); const lv = levelInfo(totalXp(sessions))
   const nextUp = todays.find((e) => !e.done)
   const isTraining = hasPlan ? todays.length > 0 : profile.workoutDays.includes(today)
   const next = [1, 2, 3, 4, 5, 6, 7].map((n) => (today + n) % 7).find((d) => (hasPlan ? (plan[d]?.length ?? 0) > 0 : profile.workoutDays.includes(d)))
@@ -39,6 +41,10 @@ export function Home() {
         {hasPlan && isTraining && !nextUp ? <Button variant="soft" className="mt-4 w-full" onClick={() => nav('/planner')}>View weekly plan</Button>
           : <Button className="mt-4 w-full" onClick={() => nav(`/play/${hasPlan && nextUp ? nextUp.routineId : isTraining ? rec : 'mobility-reset'}`)}>{hasPlan && nextUp ? 'Start planned workout' : isTraining ? 'Quick start workout' : 'Gentle mobility session (optional)'}</Button>}
       </Card>
+      <button type="button" onClick={() => nav('/progress')} className="touch-target mb-4 flex w-full items-center justify-around rounded-card border bg-surface p-4 text-left shadow-card" aria-label={`Level ${lv.level}, ${ds.current} day streak. Open progress`}>
+        <span className="flex items-center gap-2"><span className="text-accent-ink"><Icon name="flame" /></span><span><b className="text-xl tabular-nums">{ds.current}</b> <span className="text-sm text-muted">day streak</span></span></span>
+        <span className="flex items-center gap-2"><span className="text-accent-ink"><Icon name="bolt" /></span><span><span className="text-sm text-muted">Level</span> <b className="text-xl tabular-nums">{lv.level}</b></span></span>
+      </button>
       <Card className="mb-4 flex items-center gap-2 p-5 pr-2">
         <div className="flex-1">
           <p className="text-xs font-bold uppercase tracking-widest text-accent-ink">Your trainer</p>

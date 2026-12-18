@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "challenges": [
+    { "id": "three-this-week", "name": "Three this week", "description": "Complete 3 workouts in 7 days. Go at your own pace.", "days": 7, "metric": "workouts", "target": 3 },
+    { "id": "move-60", "name": "60 minutes of movement", "description": "Train for 60 minutes in total over 7 days, in any size of session.", "days": 7, "metric": "minutes", "target": 60 },
+    { "id": "five-days-ten", "name": "Five active days", "description": "Be active on 5 different days within 10 days. Rest days are part of it.", "days": 10, "metric": "activeDays", "target": 5 },
+    { "id": "two-weeks-six", "name": "Build the habit", "description": "Complete 6 workouts over 14 days.", "days": 14, "metric": "workouts", "target": 6 }
+  ]
+}

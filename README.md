@@ -12,7 +12,7 @@ Planned backend: Supabase. Planned hosting: GitHub Pages (`/GymApp/`).
 | 3 | Blender trainer, GLB integration, first animations | ⏳ |
 | 4 | Workout player, timers, planner, routines | ✅ |
 | 5 | Supabase auth/DB, offline persistence | 🟡 built; needs your Supabase project to verify (`supabase/README.md`) |
-| 6 | Streaks, XP, achievements, challenges | ⏳ |
+| 6 | Streaks, XP, achievements, challenges | ✅ |
 | 7 | Analytics, goals, Discover, monthly reports | ⏳ |
 | 8 | Push notifications, PWA install, offline sync | ⏳ |
 | 9 | Testing, security review, performance, deployment | ⏳ |
@@ -60,3 +60,10 @@ The 3D-character approach was dropped (scripts archived in `blender/`). Exercise
 
 ## Cloud sync (Supabase, optional)
 Email/password sign-in and sync are implemented but **have not been tested against a live Supabase project** (none was available while building). The merge/sync logic is unit-tested with a fake backend; the real database calls and auth flows need to be verified once you add your project. Without `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` the app runs local-only and the Profile screen says so. Setup: `supabase/README.md`.
+
+## Streaks, XP, achievements & challenges
+All derived from saved workouts in `src/lib/progress.ts` (unit-tested), so they stay consistent and sync with the history.
+- **Streaks:** day streak (stays alive until today ends) and a week streak based on your weekly goal from Profile. No loss warnings or guilt messaging.
+- **XP/levels:** 20 + 2/set (max 30 sets) + 1/min (max 45) per saved workout, max 3 workouts a day count, so it can't be farmed.
+- **Achievements:** 12, shown with progress; unlock only after you save the workout.
+- **Challenges:** opt-in, time-boxed goals from `public/data/challenges.json`; joined state is stored on-device only (not synced yet).

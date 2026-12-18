@@ -11,6 +11,7 @@ import { targetLabel, type Exercise, type Routine } from '../lib/exercises'
 import { useRoutines } from '../lib/useRoutines'
 import { initSession, progress, reduce, summarize } from '../lib/workoutSession'
 import { useHistory } from '../store/history'
+import { newlyUnlocked, totalXp } from '../lib/progress'
 import { useSettings } from '../store/settings'
 
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
@@ -31,7 +32,7 @@ export function Player() {
 }
 
 function PlayerInner({ routine, exercises }: { routine: Routine; exercises: Exercise[] }) {
-  const nav = useNavigate(); const sound = useSettings((s) => s.sound); const addSession = useHistory((s) => s.addSession)
+  const nav = useNavigate(); const sound = useSettings((s) => s.sound); const addSession = useHistory((s) => s.addSession); const history = useHistory((s) => s.sessions); const weeklyGoal = useSettings((s) => s.profile.workoutDays.length)
   const [s, dispatch] = useReducer(reduce, routine.items, initSession)
   const [started, setStarted] = useState(false)            // timed exercises wait for the user to get into position
   const [reps, setReps] = useState(routine.items[0].reps ?? 0)
@@ -73,6 +74,10 @@ function PlayerInner({ routine, exercises }: { routine: Routine; exercises: Exer
 
   if (s.phase === 'summary') {
     const sum = summarize(s); const empty = sum.sets === 0
+    const prior = history.filter((x) => x.id !== recordId.current)
+    const cand = { id: recordId.current, routineId: routine.id, routineName: routine.name, startedAt: startedAt.current, durationSec: sum.durationSec, sets: s.log, notes }
+    const xpGain = empty ? 0 : totalXp([...prior, cand]) - totalXp(prior)
+    const unlocked = saved ? newlyUnlocked(prior, [...prior, cand], new Date(), Math.max(1, weeklyGoal)) : []
     return (
       <div className="fixed inset-0 z-50 overflow-y-auto bg-bg bg-hero px-5 pb-safe pt-safe">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mx-auto max-w-md py-6">
@@ -87,10 +92,12 @@ function PlayerInner({ routine, exercises }: { routine: Routine; exercises: Exer
           <label className="mt-6 block text-sm font-bold text-muted" htmlFor="notes">Private notes (optional)</label>
           <textarea id="notes" rows={3} maxLength={500} value={notes} onChange={(e) => setNotes(e.target.value)} disabled={saved} placeholder="How did it feel?"
             className="mt-2 w-full rounded-card border bg-surface p-4 outline-none focus:border-accent" />
+          {!empty && <p className="mt-4 text-center text-sm font-bold text-accent-ink">{saved ? `+${xpGain} XP earned` : xpGain > 0 ? `Save to earn +${xpGain} XP` : 'Daily XP limit reached – the workout still counts for your streak'}</p>}
+          {unlocked.map((a) => <div key={a.id} className="mt-3 flex items-center gap-3 rounded-card border border-accent bg-accent/10 p-3"><span className="grid h-10 w-10 place-items-center rounded-2xl bg-lime-grad text-on-accent"><Icon name={a.icon} size={20} /></span><div><p className="text-xs font-bold uppercase tracking-wider text-accent-ink">Achievement unlocked</p><p className="font-bold">{a.name}</p></div></div>)}
           <p className="mt-4 text-center text-sm text-muted">Great job getting it done. Rest well – recovery is part of progress.</p>
           {saved ? <Button className="mt-5 w-full" onClick={() => nav('/', { replace: true })}>Done</Button> : (
             <div className="mt-5 flex flex-col gap-2">
-              <Button disabled={empty} onClick={() => { addSession({ id: recordId.current, routineId: routine.id, routineName: routine.name, startedAt: startedAt.current, durationSec: sum.durationSec, sets: s.log, notes }); setSaved(true); haptic(30) }}>Save workout</Button>
+              <Button disabled={empty} onClick={() => { addSession(cand); setSaved(true); haptic(30) }}>Save workout</Button>
               <Button variant="ghost" onClick={() => nav('/workouts', { replace: true })}>Discard</Button>
             </div>)}
           {empty && <p className="mt-2 text-center text-xs text-muted">No sets were completed, so there's nothing to save.</p>}
