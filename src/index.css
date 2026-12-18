@@ -46,6 +46,8 @@
 }
 
 html, body, #root { height: 100%; }
+/* The tab bar colour, so any strip below the drawable area on iOS Home Screen apps reads as part of the bar */
+html { background: rgb(var(--surface)); }
 body {
   margin: 0; background: rgb(var(--bg)); color: rgb(var(--ink));
   font-family: 'DM Sans Variable', system-ui, -apple-system, sans-serif;
@@ -68,10 +70,4 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
-}
-
-/* iOS Home Screen apps can report a layout viewport shorter than the screen, which strands `bottom: 0` elements above the
-   screen edge. In the installed app, anchor the tab bar from the top using the full-screen height instead. */
-@media (display-mode: standalone) {
-  .app-dock { top: max(100vh, 100%); bottom: auto; transform: translateY(-100%); }
 }
