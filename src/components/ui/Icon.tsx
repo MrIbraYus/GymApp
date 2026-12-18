@@ -24,6 +24,11 @@ const paths: Record<string, string> = {
   search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM20 20l-4-4',
   calendar: 'M4 6h16v14H4V6ZM4 10h16M8 3v4M16 3v4',
   lock: 'M6 11h12v9H6v-9ZM8.5 11V8a3.5 3.5 0 0 1 7 0v3',
+  close: 'M6 6l12 12M18 6 6 18',
+  chevronLeft: 'm15 5-7 7 7 7',
+  chevronRight: 'm9 5 7 7-7 7',
+  chevronUp: 'm5 15 7-7 7 7',
+  chevronDown: 'm5 9 7 7 7-7',
 }
 
 export type IconName = keyof typeof paths

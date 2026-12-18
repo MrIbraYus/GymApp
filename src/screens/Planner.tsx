@@ -8,6 +8,7 @@ import { dateForWeekday, dayStatus, estimateMinutes, MAX_PER_DAY, plannedDays, s
 import { useRoutines } from '../lib/useRoutines'
 import { useHistory } from '../store/history'
 import { usePlans } from '../store/plans'
+import { AnimatePresence, motion } from 'framer-motion'
 import { Screen } from './Screen'
 
 export function Planner() {
@@ -45,14 +46,15 @@ export function Planner() {
       {status !== 'loading' && dayEntries.length === 0 && (
         <Card className="p-6 text-center"><p className="font-bold">Rest day</p><p className="mt-1 text-sm text-muted">Recovery is part of training. Add a workout if you'd like to train.</p></Card>)}
       <ul className="space-y-3">
+        <AnimatePresence initial={false} mode="popLayout">
         {entries.map(({ routineId, done: isDone }) => { const r = find(routineId)
           return (
-            <li key={routineId}>
+            <motion.li key={`${sel}-${routineId}`} layout initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.28 }}>
               <Card className="p-4">
                 {r ? <>
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0"><p className="font-extrabold">{r.name}</p><p className="text-xs text-muted">{r.items.length} exercises · ~{estimateMinutes(r.items)} min · <span className="capitalize">{r.level}</span></p></div>
-                    {isDone && <span className="shrink-0 rounded-pill bg-accent/15 px-3 py-1 text-xs font-bold text-accent-ink">Done ✓</span>}
+                    {isDone && <span className="shrink-0 rounded-pill bg-accent/15 px-3 py-1 text-xs font-bold text-accent-ink"><span className="inline-flex items-center gap-1"><Icon name="check" size={14} strokeWidth={2.6} />Done</span></span>}
                   </div>
                   <div className="mt-3 flex gap-2">
                     {isToday && !isDone && <Button className="flex-1" onClick={() => nav(`/play/${r.id}`)}>Start</Button>}
@@ -61,7 +63,8 @@ export function Planner() {
                   </div></>
                   : <div className="flex items-center justify-between"><p className="text-sm text-muted">This routine is no longer available.</p><Button variant="soft" onClick={() => unassign(sel, routineId)}>Remove</Button></div>}
               </Card>
-            </li>)})}
+            </motion.li>)})}
+        </AnimatePresence>
       </ul>
       <Button variant={dayEntries.length ? 'soft' : 'primary'} className="mt-4 w-full" disabled={dayEntries.length >= MAX_PER_DAY} onClick={() => setAdding(true)}>
         {dayEntries.length >= MAX_PER_DAY ? `Up to ${MAX_PER_DAY} workouts a day` : '+ Add workout'}</Button>

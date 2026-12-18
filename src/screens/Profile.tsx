@@ -21,7 +21,7 @@ export function Profile() {
   return (
     <Screen title="Profile" subtitle="Settings are saved on this device">
       <AccountCard />
-      <Card className="mb-4 p-5">
+      <Card reveal className="mb-4 p-5">
         <label className="text-sm font-bold text-muted" htmlFor="name">First name</label>
         <input id="name" maxLength={30} value={profile.name} onChange={(e) => updateProfile({ name: e.target.value })} placeholder="Your name"
           className="mt-2 w-full rounded-2xl bg-surface2 px-4 py-3 font-semibold outline-none" />
@@ -29,22 +29,22 @@ export function Profile() {
         <Segmented<Level> label="Experience" value={profile.level} onChange={(level) => updateProfile({ level })}
           options={[{ id: 'beginner', label: 'Beginner' }, { id: 'intermediate', label: 'Mid' }, { id: 'advanced', label: 'Advanced' }]} />
       </Card>
-      <Card className="mb-4 p-5">
+      <Card reveal className="mb-4 p-5">
         <p className="mb-3 font-bold">Weekly availability</p>
         <div className="flex flex-wrap gap-2">{DAYS.map((d, n) => {
           const on = profile.workoutDays.includes(n)
           return <Chip key={d} selected={on} onClick={() => updateProfile({ workoutDays: on ? profile.workoutDays.filter((x) => x !== n) : [...profile.workoutDays, n].sort() })}>{d}</Chip>
         })}</div>
       </Card>
-      <Card className="mb-4 p-5">
+      <Card reveal className="mb-4 p-5">
         <p className="mb-3 font-bold">Appearance</p>
         <Segmented label="Theme" value={theme} onChange={setTheme} options={[{ id: 'dark', label: 'Dark' }, { id: 'light', label: 'Light' }, { id: 'system', label: 'System' }]} />
       </Card>
-      <Card className="mb-4 flex items-center justify-between p-5">
+      <Card reveal className="mb-4 flex items-center justify-between p-5">
         <div><p className="font-bold">Sound effects</p><p className="text-sm text-muted">Timer beeps and completion chimes</p></div>
         <Switch label="Sound effects" checked={sound} onChange={setSound} />
       </Card>
-      <Card className="p-5">
+      <Card reveal className="p-5">
         <p className="font-bold">Your data</p>
         <p className="mb-3 text-sm text-muted">Download everything stored on this device (routines, plan, workouts, settings) as a file you own.</p>
         <Button variant="soft" className="mb-5" onClick={exportData}>Export my data</Button>

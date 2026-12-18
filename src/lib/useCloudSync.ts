@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useCatalogue } from './exercises'
-import { supabase } from './supabase'
+import { getSupabase } from './supabase'
 import { supabaseRemote } from './supabaseRemote'
 import { syncOnce, type LocalData } from './sync'
 import { useCloud } from '../store/cloud'
@@ -15,7 +15,7 @@ const local = (): LocalData => {
 
 /** Run one sync now (coalesces overlapping requests). Returns when finished. */
 export async function runSync(builtInIds: Set<string>) {
-  if (!supabase) return
+  const supabase = await getSupabase(); if (!supabase) return
   if (running) { again = true; return }
   running = true; const { setSync } = useCloud.getState(); setSync({ sync: 'syncing', error: null })
   try {

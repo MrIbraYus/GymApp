@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ExerciseVideo } from '../components/ExerciseVideo'
 import { Button } from '../components/ui/Button'
 import { Icon } from '../components/ui/Icon'
+import { Burst, CountUp, stagger } from '../components/motion'
 import { ProgressRing } from '../components/ui/ProgressRing'
 import { haptic } from '../lib/haptics'
 import { sfx } from '../lib/sound'
@@ -81,19 +82,20 @@ function PlayerInner({ routine, exercises }: { routine: Routine; exercises: Exer
     return (
       <div className="fixed inset-0 z-50 overflow-y-auto bg-bg bg-hero px-5 pb-safe pt-safe">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mx-auto max-w-md py-6">
-          <div className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-lime-grad text-on-accent shadow-glow"><Icon name="check" size={40} strokeWidth={2.5} /></div>
+          <div className="relative mx-auto h-20 w-20">{!empty && <Burst />}<motion.div initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 14 }} className="grid h-20 w-20 place-items-center rounded-full bg-lime-grad text-on-accent shadow-glow"><Icon name="check" size={40} strokeWidth={2.5} /></motion.div></div>
           <h1 className="mt-5 text-center text-3xl font-extrabold">{empty ? 'Session ended' : 'Nice work!'}</h1>
           <p className="mt-1 text-center text-muted">{routine.name}</p>
           <div className="mt-6 grid grid-cols-3 gap-3 text-center">
-            {[['Time', mmss(sum.durationSec)], ['Exercises', String(sum.exercises)], ['Sets', String(sum.sets)]].map(([k, v]) => (
-              <div key={k} className="rounded-card border bg-surface p-4"><p className="text-2xl font-extrabold">{v}</p><p className="text-xs font-semibold text-muted">{k}</p></div>))}
+            <div className="rounded-card border bg-surface p-4"><p className="text-2xl font-extrabold tabular-nums">{mmss(sum.durationSec)}</p><p className="text-xs font-semibold text-muted">Time</p></div>
+            <div className="rounded-card border bg-surface p-4"><p className="text-2xl font-extrabold"><CountUp value={sum.exercises} /></p><p className="text-xs font-semibold text-muted">Exercises</p></div>
+            <div className="rounded-card border bg-surface p-4"><p className="text-2xl font-extrabold"><CountUp value={sum.sets} /></p><p className="text-xs font-semibold text-muted">Sets</p></div>
           </div>
           {s.skipped.length > 0 && <p className="mt-3 text-center text-sm text-muted">Skipped: {s.skipped.map((id) => exercises.find((e) => e.id === id)?.name).join(', ')}</p>}
           <label className="mt-6 block text-sm font-bold text-muted" htmlFor="notes">Private notes (optional)</label>
           <textarea id="notes" rows={3} maxLength={500} value={notes} onChange={(e) => setNotes(e.target.value)} disabled={saved} placeholder="How did it feel?"
             className="mt-2 w-full rounded-card border bg-surface p-4 outline-none focus:border-accent" />
           {!empty && <p className="mt-4 text-center text-sm font-bold text-accent-ink">{saved ? `+${xpGain} XP earned` : xpGain > 0 ? `Save to earn +${xpGain} XP` : 'Daily XP limit reached – the workout still counts for your streak'}</p>}
-          {unlocked.map((a) => <div key={a.id} className="mt-3 flex items-center gap-3 rounded-card border border-accent bg-accent/10 p-3"><span className="grid h-10 w-10 place-items-center rounded-2xl bg-lime-grad text-on-accent"><Icon name={a.icon} size={20} /></span><div><p className="text-xs font-bold uppercase tracking-wider text-accent-ink">Achievement unlocked</p><p className="font-bold">{a.name}</p></div></div>)}
+          {unlocked.map((a, i) => <motion.div key={a.id} initial={{ opacity: 0, y: 14, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ delay: 0.15 + stagger(i, 0.1), type: 'spring', stiffness: 260, damping: 22 }} className="mt-3 flex items-center gap-3 rounded-card border border-accent bg-accent/10 p-3"><span className="grid h-10 w-10 place-items-center rounded-2xl bg-lime-grad text-on-accent"><Icon name={a.icon} size={20} /></span><div><p className="text-xs font-bold uppercase tracking-wider text-accent-ink">Achievement unlocked</p><p className="font-bold">{a.name}</p></div></motion.div>)}
           <p className="mt-4 text-center text-sm text-muted">Great job getting it done. Rest well – recovery is part of progress.</p>
           {saved ? <Button className="mt-5 w-full" onClick={() => nav('/', { replace: true })}>Done</Button> : (
             <div className="mt-5 flex flex-col gap-2">
@@ -156,10 +158,10 @@ function PlayerInner({ routine, exercises }: { routine: Routine; exercises: Exer
               <Button className="flex-1" onClick={() => { sfx.unlock(); dispatch({ t: 'COMPLETE_SET', reps }) }}>Complete set</Button>
             </div>)}
           <div className="mt-2 flex items-center justify-between">
-            <button onClick={() => dispatch({ t: 'GOTO', index: s.index - 1 })} disabled={s.index === 0} className="touch-target px-3 text-sm font-bold text-muted disabled:opacity-30">← Previous</button>
+            <button onClick={() => dispatch({ t: 'GOTO', index: s.index - 1 })} disabled={s.index === 0} className="touch-target flex items-center gap-1 px-3 text-sm font-bold text-muted disabled:opacity-30"><Icon name="chevronLeft" size={16} />Previous</button>
             <button onClick={() => dispatch({ t: 'RESTART_EXERCISE' })} className="touch-target px-3 text-sm font-bold text-muted">Restart</button>
             <button onClick={() => dispatch({ t: 'SKIP_EXERCISE' })} className="touch-target px-3 text-sm font-bold text-muted">Skip</button>
-            <button onClick={() => dispatch({ t: 'GOTO', index: s.index + 1 })} disabled={s.index >= routine.items.length - 1} className="touch-target px-3 text-sm font-bold text-muted disabled:opacity-30">Next →</button>
+            <button onClick={() => dispatch({ t: 'GOTO', index: s.index + 1 })} disabled={s.index >= routine.items.length - 1} className="touch-target flex items-center gap-1 px-3 text-sm font-bold text-muted disabled:opacity-30">Next<Icon name="chevronRight" size={16} /></button>
           </div>
         </div>
       </footer>

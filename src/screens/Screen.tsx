@@ -1,19 +1,20 @@
-import type { ReactNode } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import { useContext, type ReactNode } from 'react'
+import { ScrollCtx } from '../components/ScrollContext'
+
+/** Tab screen shell: large title that eases away on scroll, replaced by a compact blurred bar. */
 export function Screen({ title, subtitle, children }: { title: string; subtitle?: string; children: ReactNode }) {
+  const container = useContext(ScrollCtx); const { scrollY } = useScroll({ container: container ?? undefined })
+  const bar = useTransform(scrollY, [36, 90], [0, 1]); const big = useTransform(scrollY, [0, 110], [1, 0.0]); const lift = useTransform(scrollY, [0, 140], [0, -14])
   return (
     <main className="mx-auto min-h-full max-w-md bg-hero px-5 pt-safe pb-32">
-      <header className="pb-5 pt-3"><h1 className="text-3xl font-extrabold">{title}</h1>{subtitle && <p className="text-muted">{subtitle}</p>}</header>
+      <motion.div aria-hidden="true" style={{ opacity: bar }} className="pointer-events-none fixed inset-x-0 top-0 z-20 border-b bg-bg/90 pt-safe backdrop-blur-xl">
+        <p className="mx-auto max-w-md truncate px-5 py-3 text-center text-[15px] font-bold">{title}</p>
+      </motion.div>
+      <motion.header style={{ opacity: big, y: lift }} className="pb-5 pt-3">
+        <h1 className="text-3xl font-extrabold">{title}</h1>{subtitle && <p className="text-muted">{subtitle}</p>}
+      </motion.header>
       {children}
     </main>
-  )
-}
-export function Upcoming({ icon, title, text, milestone }: { icon: ReactNode; title: string; text: string; milestone: number }) {
-  return (
-    <div className="flex flex-col items-center rounded-card border bg-surface px-6 py-12 text-center shadow-card">
-      <span className="grid h-16 w-16 place-items-center rounded-3xl bg-accent/15 text-accent-ink">{icon}</span>
-      <h2 className="mt-4 text-xl font-bold">{title}</h2>
-      <p className="mt-2 max-w-xs text-muted">{text}</p>
-      <p className="mt-4 rounded-pill bg-surface2 px-3 py-1 text-xs font-bold text-muted">In development · Milestone {milestone}</p>
-    </div>
   )
 }

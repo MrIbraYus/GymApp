@@ -5,8 +5,9 @@ import { Icon } from '../components/ui/Icon'
 import { useCatalogue } from '../lib/exercises'
 import { useHistory } from '../store/history'
 
+import { Reveal } from '../components/motion'
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <section className="mb-5"><h2 className="mb-2 text-sm font-bold uppercase tracking-widest text-accent-ink">{title}</h2>{children}</section>)
+  <Reveal className="mb-5" y={14}><section><h2 className="mb-2 text-sm font-bold uppercase tracking-widest text-accent-ink">{title}</h2>{children}</section></Reveal>)
 
 export function ExerciseDetail() {
   const { id } = useParams(); const nav = useNavigate()

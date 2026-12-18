@@ -1,4 +1,4 @@
-import { dateForWeekday, weekStart } from './planner'
+import { weekStart } from './planner'
 
 /** Everything here is derived from saved workouts, so it syncs for free and can never drift from the history. */
 export interface Sess { id: string; routineId: string; startedAt: string; durationSec: number; sets: { exerciseId: string }[] }
@@ -91,4 +91,3 @@ export function challengeProgress(c: Challenge, startedAt: string, sessions: Ses
   const done = value >= c.target; const daysLeft = Math.max(0, Math.ceil((end.getTime() - now.getTime()) / 86400000))
   return { value, target: c.target, done, ended: !done && now >= end, daysLeft, fraction: Math.min(1, value / c.target) }
 }
-export { dateForWeekday }

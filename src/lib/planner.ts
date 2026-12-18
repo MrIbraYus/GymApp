@@ -13,7 +13,6 @@ export const estimateMinutes = (items: RoutineItem[]) =>
   Math.max(1, Math.round(items.reduce((n, i) => n + i.sets * ((i.seconds ?? (i.reps ?? 10) * 4) + i.rest), 0) / 60))
 
 export const mergeRoutines = (builtIn: Routine[], custom: Routine[]) => [...builtIn, ...custom]
-export const isCustomId = (id: string) => id.startsWith('my-')
 export const newRoutineId = () => `my-${crypto.randomUUID().slice(0, 8)}`
 
 /** Sensible starting values for an exercise added to a routine. */

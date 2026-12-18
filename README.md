@@ -9,7 +9,7 @@ Planned backend: Supabase. Planned hosting: GitHub Pages (`/GymApp/`).
 |---|-----------|--------|
 | 1 | Design system, branding, splash, onboarding, navigation, themes | ✅ done |
 | 2 | Home dashboard, exercise library, exercise details | ⏳ next |
-| 3 | Blender trainer, GLB integration, first animations | ⏳ |
+| 3 | Coach Aibee exercise videos (replaced the 3D approach) | 🟡 pipeline + 1 of 15 clips done |
 | 4 | Workout player, timers, planner, routines | ✅ |
 | 5 | Supabase auth/DB, offline persistence | 🟡 built; needs your Supabase project to verify (`supabase/README.md`) |
 | 6 | Streaks, XP, achievements, challenges | ✅ |
@@ -43,7 +43,7 @@ Open the deployed URL in Safari → Share → **Add to Home Screen**. Web Push o
 
 
 ## Exercise videos (Coach Aibee) – video-based demonstrations
-The 3D-character approach was dropped (scripts archived in `blender/`). Exercise demos are **pre-produced MP4/WebM clips** of Coach Aibee.
+Exercise demos are **pre-produced MP4/WebM clips** of Coach Aibee (the earlier 3D-model approach was dropped; it remains in git history).
 **No clips exist yet** – the app shows an honest "demo video coming soon" state plus written start/finish positions for each exercise.
 - Catalogue is data-driven: `public/data/exercises.json` + `public/data/routines.json` (edit/replace without touching code; later mirrored by Supabase tables).
 - Production pack in `video-production/` (master reference sheet, identity/studio/camera spec, per-exercise movement scripts, generated prompts). Pipeline: `npm run videos:prompts` → generate → `videos:process -- <id> <raw>` → human review → `videos:approve -- <id>`; `videos:check` validates everything. Clips are **hidden until approved**.

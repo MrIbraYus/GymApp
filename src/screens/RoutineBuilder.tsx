@@ -4,6 +4,7 @@ import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
 import { Icon } from '../components/ui/Icon'
 import { Sheet } from '../components/ui/Sheet'
+import { motion } from 'framer-motion'
 import { CATEGORY_ICON } from '../components/ExerciseVideo'
 import { filterExercises, type Exercise, type RoutineItem } from '../lib/exercises'
 import { clampItem, estimateMinutes, itemFor, levelOf, MAX_ITEMS, move, newRoutineId, validateRoutine } from '../lib/planner'
@@ -79,14 +80,14 @@ function Editor({ id, isNew, initial, exercises, onSave, onDelete }: {
       <ul className="space-y-3">
         {items.map((it, n) => { const e = byId(it.exerciseId)!; const timed = it.seconds !== undefined
           return (
-            <li key={`${it.exerciseId}-${n}`}>
+            <motion.li key={`${it.exerciseId}-${n}`} layout initial={{ opacity: 0, scale: 0.96, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ type: 'spring', stiffness: 380, damping: 32 }}>
               <Card className="p-4">
                 <div className="flex items-center gap-3">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-accent/15 text-accent-ink"><Icon name={CATEGORY_ICON[e.category] ?? 'dumbbell'} size={20} /></span>
                   <div className="min-w-0 flex-1"><p className="font-bold leading-tight">{n + 1}. {e.name}</p><p className="text-xs capitalize text-muted">{e.category} · {e.difficulty}</p></div>
-                  <button type="button" aria-label={`Move ${e.name} up`} disabled={n === 0} onClick={() => edit(() => setItems((l) => move(l, n, n - 1)))} className="touch-target grid h-10 w-9 place-items-center rounded-full text-muted disabled:opacity-20"><span className="rotate-90"><Icon name="back" size={20} /></span></button>
-                  <button type="button" aria-label={`Move ${e.name} down`} disabled={n === items.length - 1} onClick={() => edit(() => setItems((l) => move(l, n, n + 1)))} className="touch-target grid h-10 w-9 place-items-center rounded-full text-muted disabled:opacity-20"><span className="-rotate-90"><Icon name="back" size={20} /></span></button>
-                  <button type="button" aria-label={`Remove ${e.name}`} onClick={() => edit(() => setItems((l) => l.filter((_, i) => i !== n)))} className="touch-target grid h-10 w-9 place-items-center rounded-full text-danger">✕</button>
+                  <button type="button" aria-label={`Move ${e.name} up`} disabled={n === 0} onClick={() => edit(() => setItems((l) => move(l, n, n - 1)))} className="touch-target grid h-10 w-9 place-items-center rounded-full text-muted disabled:opacity-20"><Icon name="chevronUp" size={20} /></button>
+                  <button type="button" aria-label={`Move ${e.name} down`} disabled={n === items.length - 1} onClick={() => edit(() => setItems((l) => move(l, n, n + 1)))} className="touch-target grid h-10 w-9 place-items-center rounded-full text-muted disabled:opacity-20"><Icon name="chevronDown" size={20} /></button>
+                  <button type="button" aria-label={`Remove ${e.name}`} onClick={() => edit(() => setItems((l) => l.filter((_, i) => i !== n)))} className="touch-target grid h-10 w-9 place-items-center rounded-full text-danger"><Icon name="close" size={18} /></button>
                 </div>
                 <div className="mt-3 grid grid-cols-3 gap-1">
                   <Stepper label="Sets" value={it.sets} step={1} min={1} max={10} onChange={(v) => update(n, { sets: v })} />
@@ -95,7 +96,7 @@ function Editor({ id, isNew, initial, exercises, onSave, onDelete }: {
                   <Stepper label="Rest" unit="s" value={it.rest} step={5} min={0} max={300} onChange={(v) => update(n, { rest: v })} />
                 </div>
               </Card>
-            </li>)})}
+            </motion.li>)})}
       </ul>
       <Button variant="soft" className="mt-4 w-full" disabled={items.length >= MAX_ITEMS} onClick={() => setPicker(true)}>+ Add exercise</Button>
       {error && <p role="alert" className="mt-4 rounded-2xl bg-danger/15 px-4 py-3 text-sm font-semibold text-danger">{error}</p>}

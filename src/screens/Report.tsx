@@ -5,6 +5,8 @@ import { Card } from '../components/ui/Card'
 import { Segmented } from '../components/ui/Segmented'
 import { categoryBreakdown, periodRange, reportText, summarizeRange, topExercises } from '../lib/analytics'
 import { useCatalogue } from '../lib/exercises'
+import { CountUp, Reveal, stagger } from '../components/motion'
+import { Icon } from '../components/ui/Icon'
 import { useHistory } from '../store/history'
 
 const fmt = (d: Date, o: Intl.DateTimeFormatOptions) => d.toLocaleDateString(undefined, o)
@@ -35,18 +37,18 @@ export function Report() {
       <BackHeader title="Your report" subtitle="Weekly and monthly recap" />
       <Segmented label="Period" value={kind} onChange={(k) => { setKind(k); setOffset(0); setNote(null) }} options={[{ id: 'week', label: 'Week' }, { id: 'month', label: 'Month' }]} />
       <div className="my-4 flex items-center justify-between">
-        <button type="button" aria-label={`Previous ${kind}`} onClick={() => setOffset(offset + 1)} className="touch-target grid h-11 w-11 place-items-center rounded-full bg-surface2 text-lg">‹</button>
+        <button type="button" aria-label={`Previous ${kind}`} onClick={() => setOffset(offset + 1)} className="touch-target grid h-11 w-11 place-items-center rounded-full bg-surface2"><Icon name="chevronLeft" size={20} /></button>
         <p className="font-bold" aria-live="polite">{label}</p>
-        <button type="button" aria-label={`Next ${kind}`} disabled={offset === 0} onClick={() => setOffset(offset - 1)} className="touch-target grid h-11 w-11 place-items-center rounded-full bg-surface2 text-lg disabled:opacity-30">›</button>
+        <button type="button" aria-label={`Next ${kind}`} disabled={offset === 0} onClick={() => setOffset(offset - 1)} className="touch-target grid h-11 w-11 place-items-center rounded-full bg-surface2 disabled:opacity-30"><Icon name="chevronRight" size={20} /></button>
       </div>
 
       {s.workouts === 0 ? (
         <Card className="p-6 text-center"><p className="font-bold">A rest {kind === 'week' ? 'week' : 'month'}</p><p className="mt-1 text-sm text-muted">No workouts saved in this period. That's okay: pick up whenever you're ready.</p></Card>
       ) : (<>
         <div className="grid grid-cols-2 gap-3">
-          {stats.map(([k, v, before]) => { const d = diff(v, before)
-            return (<Card key={k} className="p-4"><p className="text-3xl font-extrabold tabular-nums">{v}</p><p className="text-sm font-semibold">{k}</p>
-              <p className="mt-0.5 text-xs text-muted">{d === null ? 'First period with data' : d === 0 ? 'Same as the previous period' : `${d > 0 ? '+' : ''}${d} vs previous period`}</p></Card>) })}
+          {stats.map(([k, v, before], i) => { const d = diff(v, before)
+            return (<Reveal key={k} delay={stagger(i, 0.06)}><Card className="p-4"><p className="text-3xl font-extrabold"><CountUp value={v} /></p><p className="text-sm font-semibold">{k}</p>
+              <p className="mt-0.5 text-xs text-muted">{d === null ? 'First period with data' : d === 0 ? 'Same as the previous period' : `${d > 0 ? '+' : ''}${d} vs previous period`}</p></Card></Reveal>) })}
         </div>
         {top.length > 0 && <Card className="mt-3 p-5"><p className="font-bold">Most done</p><ol className="mt-2 space-y-1">{top.map((t, i) => <li key={t.id} className="flex justify-between text-sm"><span>{i + 1}. {t.name}</span><span className="tabular-nums text-muted">{t.sets} sets</span></li>)}</ol></Card>}
         {cats.length > 0 && <Card className="mt-3 p-5"><p className="font-bold">Focus</p><p className="mt-1 text-sm text-muted">{cats.slice(0, 3).map((c) => `${c.category} ${Math.round(c.share * 100)}%`).join(' · ')}</p></Card>}

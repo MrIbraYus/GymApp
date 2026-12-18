@@ -30,7 +30,9 @@ export function ExerciseThumb({ exercise }: { exercise: Exercise }) {
   const poster = videoSources(exercise).poster
   const [bad, setBad] = useState(!poster)
   return bad || !poster
-    ? <div className="grid h-full w-full place-items-center bg-forest/70 text-accent-ink"><Icon name={CATEGORY_ICON[exercise.category] ?? 'dumbbell'} size={30} /></div>
+    ? <div className="relative grid h-full w-full place-items-center overflow-hidden bg-gradient-to-br from-forest to-surface2 text-accent-ink">
+        <span className="absolute -bottom-4 -right-3 opacity-[0.12]"><Icon name={CATEGORY_ICON[exercise.category] ?? 'dumbbell'} size={96} strokeWidth={1.4} /></span>
+        <span className="grid h-12 w-12 place-items-center rounded-2xl bg-accent/15 ring-1 ring-accent/30"><Icon name={CATEGORY_ICON[exercise.category] ?? 'dumbbell'} size={26} /></span></div>
     : <img src={poster} alt="" loading="lazy" onError={() => setBad(true)} className="h-full w-full object-cover" />
 }
 
