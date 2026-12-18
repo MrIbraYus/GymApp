@@ -7,6 +7,7 @@
 //   --fit native    (default) keep the clip's own shape, scaled down to at most 960 px on the long side
 //   --fit crop      centre-crop to 4:5 portrait (720x900); --crop-y sets the vertical centre (0 top … 1 bottom)
 //   --fit contain   4:5 portrait with the whole frame kept and a blurred copy filling the sides
+//   --window a,b    only look for the loop between a and b seconds (to skip idle time at the start or end of a clip)
 //   --out <dir>     write somewhere other than public/videos/exercises (to try a clip without touching the app)
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -15,7 +16,7 @@ import { join } from 'node:path'
 import { loadEx, saveEx, VID_DIR, probe } from './lib.mjs'
 import { findLoop, grayFrames, mse, seamScore } from './loop.mjs'
 const argv = process.argv.slice(2); const flag = (n) => argv.includes(`--${n}`); const opt = (n, d) => { const i = argv.indexOf(`--${n}`); return i >= 0 ? argv[i + 1] : d }
-const [id, input] = argv.filter((a, i) => !a.startsWith('--') && !(i > 0 && ['--fit', '--crop-y', '--out'].includes(argv[i - 1])))
+const [id, input] = argv.filter((a, i) => !a.startsWith('--') && !(i > 0 && ['--fit', '--crop-y', '--out', '--window'].includes(argv[i - 1])))
 const data = loadEx(); const e = data.exercises.find((x) => x.id === id)
 if (!e || !input || !existsSync(input)) { console.error('usage: npm run videos:process -- <exercise-id> <input-file> [options]\nids: ' + data.exercises.map((x) => x.id).join(', ')); process.exit(2) }
 const src = probe(input)
@@ -39,9 +40,11 @@ const base = `${frame},fps=30,format=yuv420p`
 // Perfect loop: pick the cycle [start, end] whose ends match. A near-identical pair is a straight cut; otherwise cross-fade the tail into the head.
 let trim = [], vf = base
 if (!flag('no-loop')) {
-  const frames = grayFrames(input, 24); const steps = frames.slice(1).map((x, i) => mse(frames[i], x)).sort((a, b) => a - b)
+  const [wa, wb] = opt('window', '').split(',').map(Number); const w0 = Number.isFinite(wa) ? Math.round(wa * 24) : 0
+  const all = grayFrames(input, 24); const frames = Number.isFinite(wa) && Number.isFinite(wb) ? all.slice(w0, Math.round(wb * 24)) : all; const off = w0 / 24
+  const steps = frames.slice(1).map((x, i) => mse(frames[i], x)).sort((a, b) => a - b)
   const typical = Math.max(steps[Math.floor(steps.length / 2)], 0.05)
-  const L = findLoop(frames, 24, Math.min(Math.max(src.dur * 0.25, 1.5), src.dur - 0.6))
+  const L0 = findLoop(frames, 24, Math.min(Math.max(src.dur * 0.25, 1.5), frames.length / 24 - 0.4)); const L = L0 && { ...L0, start: L0.start + off, end: L0.end + off }
   if (L) {
     const len = L.end - L.start; const exact = L.cost <= typical; console.log(`  seam cost ${L.cost.toFixed(2)} vs typical step ${typical.toFixed(2)}`)
     trim = ['-ss', L.start.toFixed(3), '-t', len.toFixed(3)]

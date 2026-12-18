@@ -187,7 +187,9 @@
     "mp4": "videos/exercises/plank.mp4",
     "webm": "videos/exercises/plank.webm",
     "poster": "videos/exercises/posters/plank.jpg",
-    "reviewed": false
+    "reviewed": false,
+    "aspect": 1.8,
+    "v": "19a940c9"
    },
    "tags": [
     "core",
@@ -666,7 +668,9 @@
     "mp4": "videos/exercises/quad-stretch.mp4",
     "webm": "videos/exercises/quad-stretch.webm",
     "poster": "videos/exercises/posters/quad-stretch.jpg",
-    "reviewed": false
+    "reviewed": false,
+    "aspect": 1.8,
+    "v": "e371dfa7"
    },
    "tags": [
     "stretch",
