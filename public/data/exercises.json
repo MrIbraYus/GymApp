@@ -281,7 +281,9 @@
     "mp4": "videos/exercises/bicep-curls.mp4",
     "webm": "videos/exercises/bicep-curls.webm",
     "poster": "videos/exercises/posters/bicep-curls.jpg",
-    "reviewed": false
+    "reviewed": false,
+    "aspect": 1.8,
+    "v": "39182618"
    },
    "tags": [
     "arms",
