@@ -512,7 +512,9 @@
     "mp4": "videos/exercises/bird-dog.mp4",
     "webm": "videos/exercises/bird-dog.webm",
     "poster": "videos/exercises/posters/bird-dog.jpg",
-    "reviewed": false
+    "reviewed": false,
+    "aspect": 1.8,
+    "v": "f8e7a0a0"
    },
    "tags": [
     "core",
