@@ -57,17 +57,28 @@ function PlayerInner({ routine, exercises }: { routine: Routine; exercises: Exer
   useEffect(() => { setStarted(false); setReps(item.reps ?? 0) }, [s.index, s.set, item.reps])
 
   // sounds on transitions (user-togglable)
-  const prev = useRef({ phase: s.phase, rest: 0, logs: 0 })
+  const prev = useRef({ phase: s.phase, logs: 0 })
   useEffect(() => {
     const p = prev.current
     if (sound) {
-      if (s.phase === 'rest' && Math.ceil(s.restLeft) <= 3 && Math.ceil(s.restLeft) !== p.rest && s.restLeft > 0) sfx.tick()
       if (p.phase === 'rest' && s.phase === 'work') sfx.go()
       if (s.log.length > p.logs && s.phase === 'rest') sfx.setDone()
       if (p.phase !== 'summary' && s.phase === 'summary') sfx.finish()
     }
-    prev.current = { phase: s.phase, rest: Math.ceil(s.restLeft), logs: s.log.length }
-  }, [s, sound])
+    prev.current = { phase: s.phase, logs: s.log.length }
+  }, [s.phase, s.log.length, sound])
+
+  // ticking while a timer runs (rest, or a timed exercise once started); the last 5 seconds switch to countdown beeps
+  const left = s.paused || s.phase === 'summary' ? null : s.phase === 'rest' ? s.restLeft : timed && started ? s.workLeft : null
+  const whole = left === null ? null : Math.ceil(left)
+  const tickRef = useRef<{ kind: string; whole: number | null }>({ kind: '', whole: null })
+  useEffect(() => {
+    const kind = `${s.phase}-${s.index}-${s.set}`; const p = tickRef.current
+    if (sound && whole !== null && whole > 0 && p.kind === kind && p.whole !== null && whole < p.whole) {
+      if (whole <= 5) sfx.countdown(whole); else sfx.tick()
+    }
+    tickRef.current = { kind, whole }
+  }, [whole, s.phase, s.index, s.set, sound])
 
   const next = routine.items[s.index + (s.set >= item.sets ? 1 : 0)]
   const nextEx = next && exercises.find((e) => e.id === next.exerciseId)

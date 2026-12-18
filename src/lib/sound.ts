@@ -14,7 +14,9 @@ function tone(freq: number, start: number, dur: number, vol = 0.12, type: Oscill
 }
 export const sfx = {
   /** call from a user gesture once so iOS unlocks audio */ unlock: () => { ac() },
-  tick: () => tone(880, 0, 0.09, 0.08),
+  /** soft clock tick, once per second while a timer runs */ tick: () => tone(1500, 0, 0.035, 0.07, 'square'),
+  /** last-five-seconds countdown beep; n = whole seconds left (5..1), the final one is higher and longer */
+  countdown: (n: number) => (n <= 1 ? tone(1175, 0, 0.3, 0.14) : tone(784, 0, 0.14, 0.12)),
   go: () => tone(1320, 0, 0.22, 0.12),
   setDone: () => { tone(660, 0, 0.12); tone(880, 0.1, 0.18) },
   finish: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.12, 0.3, 0.12)),
