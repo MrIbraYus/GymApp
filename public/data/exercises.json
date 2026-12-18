@@ -41,7 +41,7 @@
     "mp4": "videos/exercises/squats.mp4",
     "webm": "videos/exercises/squats.webm",
     "poster": "videos/exercises/posters/squats.jpg",
-    "reviewed": false
+    "reviewed": true
    },
    "tags": [
     "lower body",
