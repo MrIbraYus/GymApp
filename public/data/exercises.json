@@ -590,7 +590,9 @@
     "mp4": "videos/exercises/hamstring-stretch.mp4",
     "webm": "videos/exercises/hamstring-stretch.webm",
     "poster": "videos/exercises/posters/hamstring-stretch.jpg",
-    "reviewed": false
+    "reviewed": false,
+    "aspect": 1.8,
+    "v": "93d3e613"
    },
    "tags": [
     "stretch",
