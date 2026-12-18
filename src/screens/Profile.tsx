@@ -6,14 +6,10 @@ import { Button } from '../components/ui/Button'
 import { Switch } from '../components/ui/Switch'
 import { useSettings, type Level } from '../store/settings'
 import { AccountCard } from '../components/AccountCard'
+import { BackupControls } from '../components/BackupControls'
 import { InstallCard, OfflineCard, RemindersCard } from '../components/DeviceCards'
 import { Screen } from './Screen'
 
-function exportData() {
-  const read = (k: string) => { try { return JSON.parse(localStorage.getItem(k) ?? 'null')?.state ?? null } catch { return null } }
-  const blob = new Blob([JSON.stringify({ app: 'FitR', exportedAt: new Date().toISOString(), settings: read('fitr-settings'), plans: read('fitr-plans'), history: read('fitr-history'), goals: read('fitr-goals'), challenges: read('fitr-challenges') }, null, 2)], { type: 'application/json' })
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `fitr-data-${new Date().toISOString().slice(0, 10)}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000)
-}
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
 export function Profile() {
@@ -48,10 +44,19 @@ export function Profile() {
         <div><p className="font-bold">Sound effects</p><p className="text-sm text-muted">Timer beeps and completion chimes</p></div>
         <Switch label="Sound effects" checked={sound} onChange={setSound} />
       </Card>
+      <Card reveal className="mb-4 p-5">
+        <p className="font-bold">Privacy</p>
+        <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-muted">
+          <li>Your workouts, routines and settings are stored on this device.</li>
+          <li>FitR has no ads and no tracking, and does not sell or share your data.</li>
+          <li>Only if you create an account are your routines, plan and workouts also stored in the cloud, and you can delete the account and that data at any time.</li>
+          <li>Notifications are optional and only used for your workout reminder.</li>
+        </ul>
+      </Card>
       <Card reveal className="p-5">
         <p className="font-bold">Your data</p>
-        <p className="mb-3 text-sm text-muted">Download everything stored on this device (routines, plan, workouts, settings) as a file you own.</p>
-        <Button variant="soft" className="mb-5" onClick={exportData}>Export my data</Button>
+        <p className="mb-3 text-sm text-muted">Everything lives on this device, so deleting FitR deletes it. Save a backup file (routines, plan, workouts, settings) and restore it any time.</p>
+        <div className="mb-5"><BackupControls /></div>
         <p className="font-bold">Reset</p>
         <p className="mb-3 text-sm text-muted">Resets settings and onboarding on this device.</p>
         {confirm ? (

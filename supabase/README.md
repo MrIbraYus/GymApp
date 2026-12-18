@@ -4,7 +4,7 @@ FitR works fully without this: everything is stored on the device. Adding a Supa
 their routines, weekly plan, favourites and saved workouts across devices.
 
 1. Create a free project at supabase.com.
-2. SQL editor → paste and run `supabase/migrations/0001_user_data.sql` (tables + Row Level Security; safe to re-run).
+2. SQL editor → run `supabase/migrations/0001_user_data.sql` (tables + Row Level Security) and `0003_delete_account.sql` (lets people delete their account from the app). Both are safe to re-run.
 3. Authentication → Providers → Email is on by default. Decide whether "Confirm email" stays on (the app handles both).
    Authentication → URL Configuration: set the Site URL to your deployed app URL.
 4. Project Settings → API: copy the **Project URL** and the **anon public** key.
@@ -52,4 +52,4 @@ On iPhone this only works for FitR added to the Home Screen (iOS 16.4+). Turning
 Verification list (run once after setup): enable it on a phone; tap *Show a test notification*; in the SQL editor run the `net.http_post`
 call by hand and confirm the JSON reply shows `sent: 1` at a time inside the window; confirm a second call the same day sends nothing.
 
-Not included yet: password reset, account deletion, and social sign-in.
+Not included yet: password reset and social sign-in.

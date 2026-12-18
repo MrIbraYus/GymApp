@@ -15,7 +15,7 @@ Planned backend: Supabase. Planned hosting: GitHub Pages (`/GymApp/`).
 | 6 | Streaks, XP, achievements, challenges | ✅ |
 | 7 | Analytics, goals, Discover, monthly reports | ✅ |
 | 8 | PWA install, offline mode, update prompt, reminders, offline videos, Web Push | ✅ (push server side awaiting a real Supabase project to verify) |
-| 9 | Testing, security review, performance, deployment | ⏳ |
+| 9 | Testing, security review, performance, deployment | ✅ see `docs/SECURITY.md`, `docs/DEPLOYMENT.md` (cloud parts unverified without a Supabase project) |
 
 ### What works now (tested in headless Chromium at iPhone 14 size)
 - Animated splash → 10-step onboarding (skippable optional steps) → app.

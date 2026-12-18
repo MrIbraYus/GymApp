@@ -12,15 +12,7 @@
     <meta name="apple-mobile-web-app-title" content="FitR" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <script>
-      // Apply stored theme before first paint (avoids flash).
-      try {
-        var s = JSON.parse(localStorage.getItem('fitr-settings') || '{}').state || {};
-        var t = s.theme || 'system';
-        var d = t === 'system' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : t;
-        document.documentElement.dataset.theme = d;
-      } catch (e) {}
-    </script>
+    <script src="theme-init.js"></script>
   </head>
   <body>
     <div id="root"></div>

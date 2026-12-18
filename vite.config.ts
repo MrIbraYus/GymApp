@@ -5,9 +5,19 @@ import { VitePWA } from 'vite-plugin-pwa'
 // GitHub Pages serves the repo at /<repo>/. Override with VITE_BASE if needed.
 const base = process.env.VITE_BASE ?? '/GymApp/'
 
+// Content-Security-Policy, injected at build time so connect-src can name the configured Supabase project (and nothing else).
+const supabaseUrl = process.env.VITE_SUPABASE_URL
+const supabaseHosts = supabaseUrl ? [new URL(supabaseUrl).origin, new URL(supabaseUrl).origin.replace('https://', 'wss://')] : []
+const csp = [
+  "default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:", "media-src 'self' blob:",
+  "font-src 'self' data:", `connect-src 'self' ${supabaseHosts.join(' ')}`.trim(), "worker-src 'self'", "manifest-src 'self'",
+  "object-src 'none'", "base-uri 'self'", "form-action 'self'",
+].join('; ')
+
 export default defineConfig({
   base,
   plugins: [
+    { name: 'fitr-csp', apply: 'build', transformIndexHtml: (html) => html.replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${csp}" />`) },
     react(),
     VitePWA({
       registerType: 'prompt',
@@ -42,5 +52,10 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    // Libraries change rarely, so keeping them in their own files means an app update re-downloads only the (small) app chunk.
+    rollupOptions: { output: { manualChunks: (id: string) => (id.includes('node_modules') ? (/react-router|@remix-run/.test(id) ? 'router' : /framer-motion|motion-dom|motion-utils/.test(id) ? 'motion' : /react|scheduler/.test(id) ? 'react' : undefined) : undefined) } },
+    chunkSizeWarningLimit: 300,
+  },
   test: { environment: 'node', include: ['src/**/*.test.ts'] },
 })

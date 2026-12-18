@@ -28,12 +28,13 @@ export function Planner() {
         {WEEK_ORDER.map((w) => {
           const d = dateForWeekday(start, w); const st = dayStatus(plan, d, sessions); const has = st.length > 0; const all = has && st.every((x) => x.done)
           return (
-            <button key={w} type="button" role="tab" aria-selected={sel === w} aria-label={`${WEEKDAYS_LONG[w]}${has ? `, ${st.length} planned` : ', rest day'}`} onClick={() => setSel(w)}
+            <button key={w} type="button" role="tab" aria-selected={sel === w} onClick={() => setSel(w)}
               className={`touch-target flex flex-col items-center gap-1 rounded-2xl border py-2 text-xs font-semibold ${sel === w ? 'border-accent bg-accent/15' : 'bg-surface'}`}>
               <span className="text-muted">{WEEKDAYS[w]}</span>
               <span className={`grid h-8 w-8 place-items-center rounded-full text-sm font-bold ${all ? 'bg-lime-grad text-on-accent' : has ? 'bg-surface2' : 'text-muted'} ${sameDay(d, today) ? 'ring-2 ring-ink/50' : ''}`}>
                 {all ? <Icon name="check" size={16} /> : d.getDate()}</span>
               <span className={`h-1.5 w-1.5 rounded-full ${has && !all ? 'bg-accent' : 'bg-transparent'}`} />
+              <span className="sr-only">{has ? `, ${st.length} planned` : ', rest day'}</span>
             </button>)})}
       </div>
 

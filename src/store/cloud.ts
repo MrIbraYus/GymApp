@@ -10,6 +10,8 @@ interface CloudState {
   signIn: (email: string, password: string) => Promise<string | null>
   signUp: (email: string, password: string) => Promise<string | null>
   signOut: () => Promise<void>
+  /** Deletes the cloud account and all cloud data (data on this device is kept). Returns an error message or null. */
+  deleteAccount: () => Promise<string | null>
 }
 
 let started = false
@@ -34,6 +36,12 @@ export const useCloud = create<CloudState>((set) => ({
     const { data, error } = await supabase.auth.signUp({ email, password })
     if (error) return error.message
     return data.session ? null : 'CONFIRM' // email confirmation is required by the project: tell the user to check their inbox
+  },
+  deleteAccount: async () => {
+    const supabase = await getSupabase(); if (!supabase) return 'Cloud sync is not configured.'
+    await disablePush().catch(() => {})
+    const { error } = await supabase.rpc('delete_my_account'); if (error) return error.message
+    await supabase.auth.signOut().catch(() => {}); set({ userId: null, email: null, sync: 'idle', error: null, lastSyncedAt: null }); return null
   },
   signOut: async () => { await disablePush().catch(() => {}); await (await getSupabase())?.auth.signOut(); set({ userId: null, email: null, sync: 'idle', error: null }) },
 }))

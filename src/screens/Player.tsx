@@ -80,7 +80,7 @@ function PlayerInner({ routine, exercises }: { routine: Routine; exercises: Exer
     const xpGain = empty ? 0 : totalXp([...prior, cand]) - totalXp(prior)
     const unlocked = saved ? newlyUnlocked(prior, [...prior, cand], new Date(), Math.max(1, weeklyGoal)) : []
     return (
-      <div className="fixed inset-0 z-50 overflow-y-auto bg-bg bg-hero px-5 pb-safe pt-safe">
+      <main className="fixed inset-0 z-50 overflow-y-auto bg-bg bg-hero px-5 pb-safe pt-safe">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mx-auto max-w-md py-6">
           <div className="relative mx-auto h-20 w-20">{!empty && <Burst />}<motion.div initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 14 }} className="grid h-20 w-20 place-items-center rounded-full bg-lime-grad text-on-accent shadow-glow"><Icon name="check" size={40} strokeWidth={2.5} /></motion.div></div>
           <h1 className="mt-5 text-center text-3xl font-extrabold">{empty ? 'Session ended' : 'Nice work!'}</h1>
@@ -104,11 +104,11 @@ function PlayerInner({ routine, exercises }: { routine: Routine; exercises: Exer
             </div>)}
           {empty && <p className="mt-2 text-center text-xs text-muted">No sets were completed, so there's nothing to save.</p>}
         </motion.div>
-      </div>)
+      </main>)
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-bg bg-hero pt-safe pb-safe">
+    <main className="fixed inset-0 z-50 flex flex-col bg-bg bg-hero pt-safe pb-safe">
       {/* top bar */}
       <header className="px-5 pt-2">
         <div className="flex items-center justify-between">
@@ -187,6 +187,6 @@ function PlayerInner({ routine, exercises }: { routine: Routine; exercises: Exer
               <p className="mt-1 text-sm text-muted">You'll see a summary and can choose whether to save it.</p>
               <div className="mt-5 flex gap-3"><Button variant="soft" className="flex-1" onClick={() => setConfirmEnd(false)}>Keep going</Button><Button className="flex-1" onClick={() => { setConfirmEnd(false); dispatch({ t: 'END' }) }}>End</Button></div></div></motion.div>)}
       </AnimatePresence>
-    </div>
+    </main>
   )
 }

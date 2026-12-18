@@ -68,7 +68,7 @@ export function Home() {
         </Card>
       </Reveal>
       <Reveal delay={0.05}>
-        <motion.button type="button" whileTap={{ scale: 0.98 }} onClick={() => nav('/progress')} className="touch-target mb-4 flex w-full items-center justify-around rounded-card border bg-surface p-4 text-left shadow-card" aria-label={`Level ${lv.level}, ${ds.current} day streak. Open progress`}>
+        <motion.button type="button" whileTap={{ scale: 0.98 }} onClick={() => nav('/progress')} className="touch-target mb-4 flex w-full items-center justify-around rounded-card border bg-surface p-4 text-left shadow-card" aria-label={`${ds.current} day streak, Level ${lv.level}. Open progress`}>
           <span className="flex items-center gap-2"><motion.span className="text-accent-ink" animate={ds.current > 0 ? { scale: [1, 1.14, 1] } : undefined} transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}><Icon name="flame" /></motion.span>
             <span><b className="text-xl"><CountUp value={ds.current} /></b> <span className="text-sm text-muted">day streak</span></span></span>
           <span className="flex items-center gap-2"><span className="text-accent-ink"><Icon name="bolt" /></span><span><span className="text-sm text-muted">Level</span> <b className="text-xl"><CountUp value={lv.level} /></b></span></span>
@@ -93,7 +93,7 @@ export function Home() {
                   <span className="text-muted">{WEEKDAYS[w][0]}</span>
                   <motion.span initial={{ scale: 0.6, opacity: 0 }} whileInView={{ scale: 1, opacity: 1 }} viewport={{ once: true }} transition={{ type: 'spring', stiffness: 380, damping: 22, delay: stagger(i, 0.05) }}
                     className={`grid h-9 w-9 place-items-center rounded-full ${st.done ? 'bg-lime-grad text-on-accent' : st.planned ? 'bg-accent/20 text-accent-ink' : 'bg-surface2 text-muted'} ${w === today ? 'ring-2 ring-ink/60 ring-offset-2 ring-offset-surface' : ''}`}
-                    aria-label={`${WEEKDAYS[w]}: ${st.done ? 'done' : st.planned ? 'planned' : 'rest'}`}>
+                    role="img" aria-label={`${WEEKDAYS[w]}: ${st.done ? 'done' : st.planned ? 'planned' : 'rest'}`}>
                     {st.done ? <Icon name="check" size={16} strokeWidth={2.6} /> : st.planned ? <Icon name="dumbbell" size={16} /> : '·'}
                   </motion.span>
                 </div>) })}

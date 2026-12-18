@@ -9,7 +9,7 @@ import { useCloud } from '../store/cloud'
 export function AccountCard() {
   const c = useCloud(); const cat = useCatalogue()
   const [mode, setMode] = useState<'in' | 'up'>('in'); const [email, setEmail] = useState(''); const [pw, setPw] = useState('')
-  const [busy, setBusy] = useState(false); const [msg, setMsg] = useState<string | null>(null)
+  const [confirmDelete, setConfirmDelete] = useState(false); const [busy, setBusy] = useState(false); const [msg, setMsg] = useState<string | null>(null)
 
   if (!cloudEnabled) return (
     <Card className="mb-4 p-5">
@@ -32,6 +32,15 @@ export function AccountCard() {
         <Button variant="soft" className="flex-1" onClick={() => void c.signOut()}>Sign out</Button>
       </div>
       <p className="mt-3 text-xs text-muted">Signing out keeps the data already on this device.</p>
+      {confirmDelete ? (
+        <div role="alertdialog" aria-label="Confirm account deletion" className="mt-4 rounded-2xl bg-surface2 p-4">
+          <p className="font-bold">Delete your account?</p>
+          <p className="mb-3 mt-1 text-sm text-muted">This permanently removes your account and everything synced to the cloud. Data on this device is kept. This cannot be undone.</p>
+          {msg && <p role="alert" className="mb-3 text-sm font-semibold text-danger">{msg}</p>}
+          <div className="flex gap-2"><Button variant="soft" className="flex-1" onClick={() => { setConfirmDelete(false); setMsg(null) }}>Cancel</Button>
+            <Button className="flex-1" disabled={busy} onClick={async () => { setBusy(true); const err = await c.deleteAccount(); setBusy(false); if (err) setMsg(err); else setConfirmDelete(false) }}>{busy ? 'Deleting…' : 'Delete account'}</Button></div>
+        </div>
+      ) : <button type="button" className="touch-target mt-3 text-sm font-semibold text-danger" onClick={() => { setConfirmDelete(true); setMsg(null) }}>Delete my account</button>}
     </Card>)
 
   const submit = async (e: React.FormEvent) => {
