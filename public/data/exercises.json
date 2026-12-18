@@ -554,7 +554,9 @@
     "mp4": "videos/exercises/cat-cow.mp4",
     "webm": "videos/exercises/cat-cow.webm",
     "poster": "videos/exercises/posters/cat-cow.jpg",
-    "reviewed": false
+    "reviewed": false,
+    "aspect": 1.8,
+    "v": "f424b21e"
    },
    "tags": [
     "mobility",
