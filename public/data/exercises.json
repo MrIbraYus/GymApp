@@ -41,7 +41,9 @@
     "mp4": "videos/exercises/squats.mp4",
     "webm": "videos/exercises/squats.webm",
     "poster": "videos/exercises/posters/squats.jpg",
-    "reviewed": true
+    "reviewed": true,
+    "aspect": 1.8,
+    "v": "a6f36c7b"
    },
    "tags": [
     "lower body",
@@ -88,7 +90,9 @@
     "mp4": "videos/exercises/push-ups.mp4",
     "webm": "videos/exercises/push-ups.webm",
     "poster": "videos/exercises/posters/push-ups.jpg",
-    "reviewed": true
+    "reviewed": true,
+    "aspect": 1.8,
+    "v": "60fe8dd3"
    },
    "tags": [
     "upper body",

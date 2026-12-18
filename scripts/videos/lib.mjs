@@ -28,7 +28,7 @@ export function validate(e) {
     if (p.bytes > 3 * 1024 * 1024) errors.push(`${kind}: ${(p.bytes / 1048576).toFixed(1)} MB is over the 3 MB limit`)
     else if (p.bytes > 1.5 * 1024 * 1024) warnings.push(`${kind}: ${(p.bytes / 1048576).toFixed(1)} MB (target ≤ 1.5 MB)`)
     if (p.dur < 1.5 || p.dur > 12) errors.push(`${kind}: duration ${p.dur.toFixed(1)}s outside 1.5–12 s`)
-    if (Math.abs(p.w / p.h - 0.8) > 0.02) warnings.push(`${kind}: aspect ${p.w}x${p.h} is not 4:5`)
+    if (Math.abs(p.w / p.h - (v.aspect ?? 0.8)) > 0.02) errors.push(`${kind}: shape ${p.w}x${p.h} does not match the recorded aspect ${v.aspect ?? '4:5'} (re-run videos:process)`)
     if (p.w < 540) warnings.push(`${kind}: width ${p.w}px is low (≥ 720 recommended)`)
     if (p.fps > 31) warnings.push(`${kind}: ${p.fps.toFixed(0)} fps (30 or less recommended)`)
   }

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { videoSources, type Exercise } from '../lib/exercises'
+import { videoAspect, videoSources, type Exercise } from '../lib/exercises'
 import { CoachImage } from './ui/CoachImage'
 import { Icon, type IconName } from './ui/Icon'
 
@@ -63,9 +63,9 @@ export function ExerciseVideo({ exercise, className = '', autoPlay = true, compa
     return () => { io.disconnect(); document.removeEventListener('visibilitychange', vis) }
   }, [state, autoPlay, reduce, play, pause])
 
-  if (state === 'error') return <div className={`overflow-hidden ${className}`}><ExerciseFallback exercise={exercise} compact={compact} /></div>
+  if (state === 'error') return <div className={`overflow-hidden ${className}`} style={{ aspectRatio: 0.8 }}><ExerciseFallback exercise={exercise} compact={compact} /></div>
   return (
-    <div className={`relative overflow-hidden bg-forest/60 ${className}`}>
+    <div className={`relative overflow-hidden bg-forest/60 ${className}`} style={{ aspectRatio: videoAspect(exercise) }}>
       {state === 'loading' && <div className="absolute inset-0 animate-pulse bg-surface2/60" aria-hidden />}
       <video ref={ref} key={exercise.id} muted loop playsInline preload="metadata" poster={poster} disablePictureInPicture
         aria-label={`${exercise.name} demonstration`} className="h-full w-full object-cover"

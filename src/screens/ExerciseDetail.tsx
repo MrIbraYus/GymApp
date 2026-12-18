@@ -24,7 +24,7 @@ export function ExerciseDetail() {
         <button aria-label={isFav ? 'Remove from saved' : 'Save exercise'} aria-pressed={isFav} onClick={() => toggleFavourite(e.id)}
           className={`touch-target grid place-items-center ${isFav ? 'text-accent-ink' : 'text-muted'}`}><Icon name="heart" fill={isFav ? 'currentColor' : 'none'} /></button>
       </div>
-      <ExerciseVideo exercise={e} className="aspect-[4/5] rounded-card border shadow-card" />
+      <ExerciseVideo exercise={e} className="rounded-card border shadow-card" />
       <h1 className="mt-4 text-3xl font-extrabold leading-tight">{e.name}</h1>
       <div className="mt-2 flex flex-wrap gap-2 text-xs font-bold">
         {[e.category, e.difficulty, e.type === 'reps' ? `${e.defaultSets} × ${e.defaultReps} reps` : `${e.defaultSets} × ${e.defaultSeconds}s`].map((t) => <span key={t} className="rounded-pill bg-surface2 px-3 py-1 capitalize">{t}</span>)}

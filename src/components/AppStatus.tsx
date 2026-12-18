@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { usePwa } from '../lib/pwa'
 import { Icon } from './ui/Icon'
@@ -5,6 +6,7 @@ import { Icon } from './ui/Icon'
 /** Floating status: offline notice, "update ready" and "ready for offline" confirmations. */
 export function AppStatus() {
   const { online, needRefresh, offlineReady, update, dismissOfflineReady } = usePwa()
+  useEffect(() => { if (!offlineReady) return; const t = setTimeout(dismissOfflineReady, 4000); return () => clearTimeout(t) }, [offlineReady, dismissOfflineReady])
   const msg = needRefresh
     ? { key: 'update', text: 'A new version of FitR is ready.', action: 'Reload', run: update }
     : !online

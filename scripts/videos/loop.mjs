@@ -25,9 +25,13 @@ export function findLoop(frames, fps, minSec) {
   return { start: pick.s / fps, end: pick.e / fps, cost: pick.c / 3 }
 }
 
-/** How visible the wrap is: the jump from last to first frame, relative to a normal frame-to-frame step. 1 ≈ seamless. */
+/**
+ * How visible the wrap is: the jump from the last frame to the first, relative to the normal frame-to-frame change
+ * right around the seam (so a loop that is mid-motion at the seam is judged fairly). Around 1 = seamless, above ~2.5 = a visible snap.
+ */
 export function seamScore(file, fps = 30) {
-  const f = grayFrames(file, fps); const steps = f.slice(1).map((x, i) => mse(f[i], x)).sort((a, b) => a - b)
-  const typical = Math.max(steps[Math.floor(steps.length / 2)], 0.05)
-  return { frames: f.length, wrap: mse(f[f.length - 1], f[0]), typicalStep: typical, ratio: mse(f[f.length - 1], f[0]) / typical }
+  const f = grayFrames(file, fps); const steps = f.slice(1).map((x, i) => mse(f[i], x))
+  const near = [...steps.slice(-5), ...steps.slice(0, 5)]; const typical = Math.max(near.reduce((a, b) => a + b, 0) / near.length, 0.05)
+  const wrap = mse(f[f.length - 1], f[0])
+  return { frames: f.length, wrap, typicalStep: typical, ratio: wrap / typical }
 }

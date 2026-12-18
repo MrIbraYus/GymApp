@@ -124,7 +124,7 @@ function PlayerInner({ routine, exercises }: { routine: Routine; exercises: Exer
 
       <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-4 pt-3">
         <div className="mx-auto max-w-md">
-          <ExerciseVideo compact exercise={exercise} className="mx-auto aspect-[4/5] max-h-[42vh] w-auto rounded-card border shadow-card" />
+          <ExerciseVideo compact exercise={exercise} className="mx-auto max-h-[42vh] w-full rounded-card border shadow-card" />
           <div className="mt-4 flex items-start justify-between gap-3">
             <div><h1 className="text-2xl font-extrabold leading-tight">{exercise.name}</h1><p className="text-sm text-muted">{exercise.muscles.slice(0, 3).join(' · ')}</p></div>
             <span className="shrink-0 rounded-pill bg-accent/15 px-3 py-1.5 text-sm font-bold text-accent-ink">{targetLabel(item)}</span>

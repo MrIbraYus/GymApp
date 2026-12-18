@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 
 export type Difficulty = 'beginner' | 'intermediate' | 'advanced'
-export interface ExerciseVideo { mp4?: string; webm?: string; poster?: string; /** human-reviewed for form, safety and Coach Aibee consistency; unreviewed clips are never shown */ reviewed?: boolean }
+export interface ExerciseVideo { mp4?: string; webm?: string; poster?: string; /** human-reviewed for form, safety and Coach Aibee consistency; unreviewed clips are never shown */ reviewed?: boolean
+  /** width ÷ height of the clip (default 0.8 = 4:5 portrait); the app shows it uncropped at this shape */ aspect?: number
+  /** content hash of the clip files; appended to their URLs so a replaced clip is never served from an old browser or offline cache */ v?: string }
 export interface Exercise {
   id: string; name: string; category: string; muscles: string[]; equipment: string[]
   difficulty: Difficulty; type: 'reps' | 'time'
@@ -60,12 +62,18 @@ export function filterExercises(list: Exercise[], f: Filters, favourites?: strin
     (!f.equipment || (f.equipment === 'None' ? e.equipment.includes('None') : e.equipment.includes(f.equipment))) &&
     (!onlyFav || favourites?.includes(e.id)))
 }
+/** Shape (width ÷ height) to show an exercise's clip at. */
+export const videoAspect = (e: Exercise) => e.video?.aspect ?? 0.8
+
+/** URL of one of a clip's files, versioned so replaced clips always refetch. */
+export const videoUrl = (v: ExerciseVideo, path: string) => asset(path)! + (v.v ? `?v=${v.v}` : '')
+
 /** Usable demo sources for an exercise. Clips are only shown once approved (QA can set localStorage['fitr-preview-videos']='1'). */
 export function videoSources(e: Exercise, preview = typeof localStorage !== 'undefined' && localStorage.getItem('fitr-preview-videos') === '1') {
   const v = e.video
   if (!v || !(v.reviewed || preview)) return { sources: [] as { src: string; type: string }[], poster: undefined as string | undefined }
-  const sources = [v.mp4 && { src: asset(v.mp4)!, type: 'video/mp4' }, v.webm && { src: asset(v.webm)!, type: 'video/webm' }].filter(Boolean) as { src: string; type: string }[]
-  return { sources, poster: asset(v.poster) }
+  const sources = [v.mp4 && { src: videoUrl(v, v.mp4), type: 'video/mp4' }, v.webm && { src: videoUrl(v, v.webm), type: 'video/webm' }].filter(Boolean) as { src: string; type: string }[]
+  return { sources, poster: v.poster ? videoUrl(v, v.poster) : undefined }
 }
 export const targetLabel = (i: { reps?: number; seconds?: number; sets: number }) =>
   i.reps ? `${i.sets} × ${i.reps} reps` : `${i.sets} × ${i.seconds}s`

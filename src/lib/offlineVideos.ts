@@ -1,9 +1,9 @@
-import { asset, type Exercise } from './exercises'
+import { videoUrl, type Exercise } from './exercises'
 
 /** Must match the cacheName used for /videos/ in vite.config.ts */
 export const VIDEO_CACHE = 'fitr-videos'
 
-const urlsOf = (ex: Exercise[]) => ex.filter((e) => e.video?.reviewed && e.video.mp4).flatMap((e) => [asset(e.video!.mp4)!, asset(e.video!.poster)].filter(Boolean) as string[])
+const urlsOf = (ex: Exercise[]) => ex.filter((e) => e.video?.reviewed && e.video.mp4).flatMap((e) => [e.video!.mp4!, e.video!.poster].filter(Boolean).map((p) => videoUrl(e.video!, p!)))
 
 export const supported = () => typeof caches !== 'undefined'
 
