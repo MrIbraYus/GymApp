@@ -13,7 +13,7 @@ const TABS: { to: string; label: string; icon: IconName }[] = [
 
 export function BottomNav() {
   return (
-    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 translate-y-[15%] border-t bg-surface/85 backdrop-blur-2xl">
+    <nav aria-label="Main" className="app-dock fixed inset-x-0 bottom-0 z-30 border-t bg-surface/85 backdrop-blur-2xl">
       <ul className="mx-auto flex max-w-md items-stretch px-2 pb-dock">
         {TABS.map((t) => (
           <li key={t.to} className="flex-1">
