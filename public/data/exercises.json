@@ -232,7 +232,7 @@
     "mp4": "videos/exercises/jumping-jacks.mp4",
     "webm": "videos/exercises/jumping-jacks.webm",
     "poster": "videos/exercises/posters/jumping-jacks.jpg",
-    "reviewed": false,
+    "reviewed": true,
     "aspect": 1.8,
     "v": "bd09c00c"
    },
