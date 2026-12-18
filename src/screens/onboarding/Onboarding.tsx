@@ -84,7 +84,7 @@ export function Onboarding() {
           style={{ minWidth: 0 }} className={`min-h-[56px] aspect-[3/4] rounded-2xl border text-[13px] font-bold ${on ? 'border-transparent bg-lime-grad text-on-accent' : 'bg-surface text-muted'}`}>{d}</button>
       })}</div>
       <p className="mt-4 text-sm text-muted">{profile.workoutDays.length} training day{profile.workoutDays.length === 1 ? '' : 's'} / week{profile.workoutDays.length > 5 ? ' – consider leaving at least two rest days.' : ''}</p></>),
-    reminders: (<><Title t="Gentle reminders" s="Optional. We'll save your preference now; reminders on your training days arrive in an upcoming update." />
+    reminders: (<><Title t="Gentle reminders" s="Optional. A gentle nudge on your training days." />
       <div className="space-y-4 rounded-card border bg-surface p-5">
         <div className="flex items-center justify-between font-semibold">Workout reminders
           <Switch label="Workout reminders" checked={profile.reminder.enabled} onChange={(v) => updateProfile({ reminder: { ...profile.reminder, enabled: v } })} /></div>
@@ -92,7 +92,7 @@ export function Onboarding() {
           <input type="time" disabled={!profile.reminder.enabled} value={profile.reminder.time} className="rounded-xl bg-surface2 px-3 py-2"
             onChange={(e) => updateProfile({ reminder: { ...profile.reminder, time: e.target.value } })} /></label>
       </div>
-      <p className="mt-3 text-sm text-muted">Your preference is saved now. Delivery requires installing FitR to your Home Screen and allowing notifications (set up in a later release).</p></>),
+      <p className="mt-3 text-sm text-muted">The reminder appears at the top of Home when you open FitR after this time on a training day. You can change it any time in Profile.</p></>),
     appearance: (<><Title t="Choose your look" s="System follows your iPhone's appearance." />
       <Segmented label="Appearance" value={theme} onChange={setTheme} options={[{ id: 'dark', label: 'Dark' }, { id: 'light', label: 'Light' }, { id: 'system', label: 'System' }]} />
       <div className="mt-6 rounded-card border bg-surface p-5"><p className="font-bold">Preview</p><p className="text-sm text-muted">This card updates instantly.</p>

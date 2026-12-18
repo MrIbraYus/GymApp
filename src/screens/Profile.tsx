@@ -6,6 +6,7 @@ import { Button } from '../components/ui/Button'
 import { Switch } from '../components/ui/Switch'
 import { useSettings, type Level } from '../store/settings'
 import { AccountCard } from '../components/AccountCard'
+import { InstallCard, OfflineCard, RemindersCard } from '../components/DeviceCards'
 import { Screen } from './Screen'
 
 function exportData() {
@@ -40,6 +41,9 @@ export function Profile() {
         <p className="mb-3 font-bold">Appearance</p>
         <Segmented label="Theme" value={theme} onChange={setTheme} options={[{ id: 'dark', label: 'Dark' }, { id: 'light', label: 'Light' }, { id: 'system', label: 'System' }]} />
       </Card>
+      <RemindersCard />
+      <InstallCard />
+      <OfflineCard />
       <Card reveal className="mb-4 flex items-center justify-between p-5">
         <div><p className="font-bold">Sound effects</p><p className="text-sm text-muted">Timer beeps and completion chimes</p></div>
         <Switch label="Sound effects" checked={sound} onChange={setSound} />

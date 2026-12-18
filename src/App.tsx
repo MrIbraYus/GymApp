@@ -15,6 +15,7 @@ import { Profile } from './screens/Profile'
 import { useSettings } from './store/settings'
 import { useTheme } from './theme/useTheme'
 import { useCloudSync } from './lib/useCloudSync'
+import { AppStatus } from './components/AppStatus'
 
 // secondary screens load on demand to keep the first load fast
 const Planner = lazy(() => import('./screens/Planner').then((m) => ({ default: m.Planner })))
@@ -31,6 +32,7 @@ export default function App() {
   useEffect(() => { const t = setTimeout(() => setSplash(false), 1500); return () => clearTimeout(t) }, [])
   return (
     <MotionConfig reducedMotion="user">
+      <AppStatus />
       <AnimatePresence>{splash && <Splash key="splash" />}</AnimatePresence>
       {!splash && !onboarded && <Onboarding />}
       {onboarded && (

@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
 import { Icon } from '../components/ui/Icon'
+import { useState } from 'react'
 import { CoachImage } from '../components/ui/CoachImage'
 import { useSettings } from '../store/settings'
 import { useRoutines } from '../lib/useRoutines'
@@ -12,6 +13,7 @@ import { usePlans } from '../store/plans'
 import { Screen } from './Screen'
 import { motion } from 'framer-motion'
 import { CountUp, Reveal, stagger } from '../components/motion'
+import { dayKeyOf, reminderDue } from '../lib/reminder'
 import { dateForWeekday, WEEKDAYS, WEEK_ORDER, weekStart } from '../lib/planner'
 
 const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
@@ -31,6 +33,9 @@ export function Home() {
   const nextUp = todays.find((e) => !e.done)
   const isTraining = hasPlan ? todays.length > 0 : profile.workoutDays.includes(today)
   const next = [1, 2, 3, 4, 5, 6, 7].map((n) => (today + n) % 7).find((d) => (hasPlan ? (plan[d]?.length ?? 0) > 0 : profile.workoutDays.includes(d)))
+  const [dismissed, setDismissed] = useState(() => localStorage.getItem('fitr-reminder-dismissed'))
+  const doneToday = hasPlan ? todays.length > 0 && !nextUp : sessions.some((x) => x.sets.length && dayKey(new Date(x.startedAt)) === dayKey(now))
+  const showReminder = reminderDue({ ...profile.reminder, isTraining, doneToday, dismissedOn: dismissed, now })
   const date = now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })
   const weekStartDate = weekStart(now)
   const dayState = (w: number) => {
@@ -40,6 +45,16 @@ export function Home() {
   }
   return (
     <Screen title={`${greeting(now.getHours())}${profile.name ? ', ' + profile.name : ''}`} subtitle={date}>
+      {showReminder && (
+        <Reveal>
+          <Card className="mb-4 flex items-center gap-3 p-4">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent/20 text-accent-ink"><Icon name="bell" size={20} /></span>
+            <p className="flex-1 text-sm font-semibold">It's your workout time. Whenever you're ready.</p>
+            <button type="button" aria-label="Dismiss reminder" className="touch-target grid h-10 w-10 place-items-center rounded-full text-muted"
+              onClick={() => { const k = dayKeyOf(now); localStorage.setItem('fitr-reminder-dismissed', k); setDismissed(k) }}><Icon name="close" size={18} /></button>
+          </Card>
+        </Reveal>
+      )}
       <Reveal>
         <Card className="mb-4 overflow-hidden bg-forest/60 p-5">
           <p className="text-xs font-bold uppercase tracking-widest text-accent-ink">Today</p>

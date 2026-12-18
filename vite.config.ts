@@ -28,7 +28,17 @@ export default defineConfig({
           { src: 'icon-512-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
-      workbox: { navigateFallback: `${base}index.html`, globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2}'] },
+      workbox: {
+        navigateFallback: `${base}index.html`,
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2}'],
+        // Exercise clips are cached only when the person downloads them (Profile → Exercise videos offline).
+        // Range requests are required for <video> playback from cache on iOS Safari.
+        runtimeCaching: [{
+          urlPattern: new RegExp(`${base}videos/`), // a regex serialises into the worker; a closure over `base` would not
+          handler: 'CacheFirst',
+          options: { cacheName: 'fitr-videos', rangeRequests: true, cacheableResponse: { statuses: [200] } },
+        }],
+      },
     }),
   ],
   test: { environment: 'node', include: ['src/**/*.test.ts'] },

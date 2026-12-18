@@ -14,7 +14,7 @@ Planned backend: Supabase. Planned hosting: GitHub Pages (`/GymApp/`).
 | 5 | Supabase auth/DB, offline persistence | 🟡 built; needs your Supabase project to verify (`supabase/README.md`) |
 | 6 | Streaks, XP, achievements, challenges | ✅ |
 | 7 | Analytics, goals, Discover, monthly reports | ✅ |
-| 8 | Push notifications, PWA install, offline sync | ⏳ |
+| 8 | PWA install, offline mode, update prompt, in-app reminders, offline videos | ✅ (phone push notifications not built – see below) |
 | 9 | Testing, security review, performance, deployment | ⏳ |
 
 ### What works now (tested in headless Chromium at iPhone 14 size)
@@ -26,7 +26,9 @@ Planned backend: Supabase. Planned hosting: GitHub Pages (`/GymApp/`).
 
 ### Not built yet (honest list)
 Coach Aibee appears as character art (`public/coach/`). Animated exercise demos come from per-exercise videos (see `video-production/`).
-Reminder settings in onboarding are saved but **not delivered** until Milestone 8.
+**Reminders** appear as a card at the top of Home when FitR is opened after the chosen time on a training day. Phone push notifications are **not** implemented: they need a server that sends Web Push on a schedule (a Supabase Edge Function plus VAPID keys), and on iPhone they only work once FitR is installed to the Home Screen. That is an external requirement, not something the static site can do alone.
+
+**Offline:** the app shell and data are cached by the service worker. Exercise videos are cached only when you press *Download for offline* in Profile (range requests are enabled so iOS can play them from the cache). Changes made offline sync to Supabase on reconnect when an account is signed in. An in-app banner appears when you are offline or when a new version is ready.
 
 ## Develop
 ```bash
