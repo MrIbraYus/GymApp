@@ -67,3 +67,10 @@ All derived from saved workouts in `src/lib/progress.ts` (unit-tested), so they 
 - **XP/levels:** 20 + 2/set (max 30 sets) + 1/min (max 45) per saved workout, max 3 workouts a day count, so it can't be farmed.
 - **Achievements:** 12, shown with progress; unlock only after you save the workout.
 - **Challenges:** opt-in, time-boxed goals from `public/data/challenges.json`; joined state is stored on-device only (not synced yet).
+
+## Insights, goals, reports & Discover content
+- **Insights** (`/insights`): 4/12-week trend (minutes or workouts), this month by muscle group, personal bests (most reps / longest hold), optional weekly goals (workouts, minutes). Logic in `src/lib/analytics.ts` (unit-tested).
+- **Report** (`/report`): weekly or monthly recap with previous-period comparison, most-done exercises and focus; "Share summary" uses the native share sheet or copies to the clipboard.
+- **Discover → Learn**: short articles from `public/data/discover.json` (data-driven, cached for offline). General information with a medical disclaimer, not medical advice.
+- **Export my data** (Profile): downloads routines, plan, workouts, goals and settings as JSON.
+- Goals and challenge membership are stored on-device; they are not part of cloud sync yet.

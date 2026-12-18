@@ -5,10 +5,11 @@ import { Chip } from '../components/ui/Chip'
 import { Icon } from '../components/ui/Icon'
 import { filterExercises, useCatalogue } from '../lib/exercises'
 import { useHistory } from '../store/history'
+import { useDiscover } from '../lib/discover'
 import { Screen } from './Screen'
 
 export function Library() {
-  const cat = useCatalogue()
+  const cat = useCatalogue(); const learn = useDiscover()
   const fav = useHistory((s) => s.favourites)
   const [f, setF] = useState({ q: '', category: '', difficulty: '', equipment: '' })
   const [onlyFav, setOnlyFav] = useState(false)
@@ -17,7 +18,17 @@ export function Library() {
   const list = filterExercises(cat.exercises, f, fav, onlyFav)
   const sel = 'touch-target flex-1 rounded-2xl border bg-surface px-3 py-2.5 text-sm font-semibold'
   return (
-    <Screen title="Discover" subtitle="Exercise library">
+    <Screen title="Discover" subtitle="Learn and explore">
+      {learn.data.articles.length > 0 && (<>
+        <h2 className="mb-3 text-lg font-bold">Learn</h2>
+        <div className="no-scrollbar -mx-5 mb-6 flex snap-x gap-3 overflow-x-auto px-5">
+          {learn.data.articles.map((a) => (
+            <Link key={a.id} to={`/learn/${a.id}`} className="w-60 shrink-0 snap-start rounded-card border bg-surface p-4 shadow-card">
+              <span className="rounded-pill bg-accent/15 px-2.5 py-0.5 text-xs font-bold text-accent-ink">{a.tag}</span>
+              <p className="mt-2 font-extrabold leading-tight">{a.title}</p><p className="mt-1 line-clamp-2 text-sm text-muted">{a.summary}</p>
+              <p className="mt-2 text-xs font-semibold text-muted">{a.minutes} min read</p></Link>))}
+        </div></>)}
+      <h2 className="mb-3 text-lg font-bold">Exercise library</h2>
       <div className="relative mb-3">
         <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted"><Icon name="search" size={20} /></span>
         <input aria-label="Search exercises" type="search" value={f.q} onChange={(e) => setF({ ...f, q: e.target.value })} placeholder="Search exercises, muscles…"

@@ -7,6 +7,11 @@ import { useSettings, type Level } from '../store/settings'
 import { AccountCard } from '../components/AccountCard'
 import { Screen } from './Screen'
 
+function exportData() {
+  const read = (k: string) => { try { return JSON.parse(localStorage.getItem(k) ?? 'null')?.state ?? null } catch { return null } }
+  const blob = new Blob([JSON.stringify({ app: 'FitR', exportedAt: new Date().toISOString(), settings: read('fitr-settings'), plans: read('fitr-plans'), history: read('fitr-history'), goals: read('fitr-goals'), challenges: read('fitr-challenges') }, null, 2)], { type: 'application/json' })
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `fitr-data-${new Date().toISOString().slice(0, 10)}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+}
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
 export function Profile() {
@@ -39,7 +44,10 @@ export function Profile() {
         <input aria-label="Sound effects" type="checkbox" checked={sound} onChange={(e) => setSound(e.target.checked)} className="h-6 w-11 accent-[rgb(var(--accent))]" />
       </Card>
       <Card className="p-5">
-        <p className="font-bold">Data</p>
+        <p className="font-bold">Your data</p>
+        <p className="mb-3 text-sm text-muted">Download everything stored on this device (routines, plan, workouts, settings) as a file you own.</p>
+        <Button variant="soft" className="mb-5" onClick={exportData}>Export my data</Button>
+        <p className="font-bold">Reset</p>
         <p className="mb-3 text-sm text-muted">Resets settings and onboarding on this device.</p>
         {confirm ? (
           <div className="flex gap-2"><Button variant="soft" className="flex-1" onClick={() => setConfirm(false)}>Cancel</Button>

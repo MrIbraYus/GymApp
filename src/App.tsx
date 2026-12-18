@@ -12,6 +12,9 @@ import { ExerciseDetail } from './screens/ExerciseDetail'
 import { Player } from './screens/Player'
 import { RoutineBuilder } from './screens/RoutineBuilder'
 import { Planner } from './screens/Planner'
+import { Insights } from './screens/Insights'
+import { Report } from './screens/Report'
+import { Learn } from './screens/Learn'
 import { Profile } from './screens/Profile'
 import { useSettings } from './store/settings'
 import { useTheme } from './theme/useTheme'
@@ -38,7 +41,7 @@ export default function App() {
 
 function Shell() {
   const { pathname } = useLocation()
-  const immersive = pathname.startsWith('/play') || pathname.startsWith('/exercise') || pathname.startsWith('/builder')
+  const immersive = pathname.startsWith('/play') || pathname.startsWith('/exercise') || pathname.startsWith('/builder') || pathname.startsWith('/insights') || pathname.startsWith('/report') || pathname.startsWith('/learn')
   return (
     <>
       <div className="h-full overflow-y-auto">
@@ -49,6 +52,9 @@ function Shell() {
           <Route path="/exercise/:id" element={<ExerciseDetail />} />
           <Route path="/planner" element={<Planner />} />
           <Route path="/builder/:id" element={<RoutineBuilder />} />
+          <Route path="/insights" element={<Insights />} />
+          <Route path="/report" element={<Report />} />
+          <Route path="/learn/:id" element={<Learn />} />
           <Route path="/play/:id" element={<Player />} />
           <Route path="/progress" element={<Progress />} />
           <Route path="/profile" element={<Profile />} />

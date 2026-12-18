@@ -50,6 +50,10 @@ export function Progress() {
       </div>
       <p className="-mt-1 mb-4 px-1 text-xs text-muted">Rest days are part of training. The week streak counts weeks where you reach your goal of {target} {target === 1 ? 'day' : 'days'} (set in Profile), and the current week only counts once you get there.</p>
 
+      <div className="mb-4 grid grid-cols-2 gap-3">
+        <Button variant="soft" onClick={() => nav('/insights')}>Insights & goals</Button>
+        <Button variant="soft" onClick={() => nav('/report')}>Weekly report</Button>
+      </div>
       <Card className="mb-6 p-5">
         <p className="font-bold">This week</p>
         <div className="mt-4 flex h-28 items-end justify-between gap-2" role="img" aria-label={`Minutes trained each day this week: ${m.week.map((x) => `${WEEKDAYS[x.w]} ${x.mins}`).join(', ')}`}>

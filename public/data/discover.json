@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "disclaimer": "General fitness information, not medical advice. If you have a health condition, are pregnant, or feel pain, dizziness or chest discomfort, stop and speak to a qualified professional.",
+  "articles": [
+    {
+      "id": "warm-up-basics", "title": "A 5-minute warm-up that works", "tag": "Preparation", "minutes": 3,
+      "summary": "Raise your heart rate and wake up your joints before you train.",
+      "body": [
+        { "p": "A warm-up gradually raises your heart rate and body temperature and takes your joints through the ranges you are about to use. Five minutes is enough for most sessions." },
+        { "h": "A simple order", "list": ["1–2 min of easy movement: marching on the spot or light jumping jacks", "Arm circles and shoulder rolls, 10 each way", "Hip circles and bodyweight squats to a comfortable depth, 8–10 reps", "Cat-cow or bird-dog, slow and controlled, 6–8 reps"] },
+        { "p": "Start easy and build up. You should feel warmer and looser, not tired." }
+      ]
+    },
+    {
+      "id": "rest-and-recovery", "title": "Why rest days are part of the plan", "tag": "Recovery", "minutes": 3,
+      "summary": "Fitness improves while you recover, not only while you train.",
+      "body": [
+        { "p": "Training is the signal; recovery is when your body adapts. Skipping rest entirely tends to make sessions feel worse, not better." },
+        { "h": "Ideas for a rest day", "list": ["A relaxed walk", "Gentle mobility or stretching", "Time outdoors or with friends", "Going to bed a little earlier"] },
+        { "p": "Missing a day is not a failure. Pick up again at your next planned session; there is nothing to make up." }
+      ]
+    },
+    {
+      "id": "good-form", "title": "Form first: three habits that keep you safe", "tag": "Technique", "minutes": 4,
+      "summary": "Slow, controlled reps with good positions beat fast, sloppy ones.",
+      "body": [
+        { "h": "1. Control the tempo", "p": "Take about two seconds to lower and one to two to lift. If you are rushing or swinging, slow down or choose an easier variation." },
+        { "h": "2. Keep a neutral spine", "p": "Hold your natural back curve during squats, lunges, rows and bridges. Brace lightly through your core instead of arching or rounding." },
+        { "h": "3. Stop before form breaks", "p": "End a set when you can no longer keep good form, not when you are exhausted. Every exercise in FitR has easier modifications on its detail page." }
+      ]
+    },
+    {
+      "id": "breathing", "title": "Breathing during exercise", "tag": "Technique", "minutes": 2,
+      "summary": "Keep it steady and never hold your breath.",
+      "body": [
+        { "p": "A common pattern is to breathe out during the effort (standing up from a squat, pushing up from the floor) and breathe in on the way down. Do not hold your breath through a rep." },
+        { "p": "You should be able to speak in short sentences during most of a workout. If you feel dizzy, light-headed or unwell, stop and rest." }
+      ]
+    },
+    {
+      "id": "build-a-habit", "title": "Building a habit that lasts", "tag": "Mindset", "minutes": 4,
+      "summary": "Small, repeatable sessions beat occasional heroic ones.",
+      "body": [
+        { "list": ["Pick days that fit your real week, then plan them in the weekly planner", "Start smaller than you think you need: a 10-minute session still counts", "Attach training to something you already do, like after morning coffee", "Track consistency (weeks you hit your goal) rather than perfection"] },
+        { "p": "Progress is not a straight line. Busy weeks and rest weeks are normal. The goal is to keep coming back." }
+      ]
+    },
+    {
+      "id": "stretching", "title": "Stretching after a workout", "tag": "Recovery", "minutes": 3,
+      "summary": "Gentle stretches can help you cool down and feel looser.",
+      "body": [
+        { "p": "After training, spend a few minutes on slow stretches for the muscles you used. Hold each for 20–30 seconds, breathe normally, and stay in a comfortable range." },
+        { "p": "A stretch should feel like gentle tension, never sharp pain. Try the Hamstring, Quad and Cross-Body Shoulder stretches in the library." }
+      ]
+    }
+  ]
+}

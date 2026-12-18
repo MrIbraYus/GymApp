@@ -19,7 +19,7 @@ export const asset = (p?: string) => (p ? (/^(https?:)?\/\//.test(p) ? p : BASE 
 
 // ---- catalogue loading: JSON served as static data (later: Supabase tables with the same shape).
 // Network first so edits show without a rebuild; last good copy is kept in localStorage for offline use.
-async function loadJson<T>(file: string, key: string): Promise<T> {
+export async function loadJson<T>(file: string, key: string): Promise<T> {
   try {
     const r = await fetch(`${BASE}data/${file}`, { cache: 'no-cache' })
     if (!r.ok) throw new Error(String(r.status))
