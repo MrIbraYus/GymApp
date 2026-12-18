@@ -1,0 +1,14 @@
+Coach Aibee, an athletic Black man in his 30s with warm medium-brown skin and a muscular but natural, athletic build. Short, tight, textured curly black hair on top with neatly faded sides, a full, well-groomed black beard and moustache, expressive dark eyes and a friendly, confident face. He wears a fitted black short-sleeve training shirt with a small neon-lime FitR logo on the chest, black athletic shorts with a neon-lime side stripe, black crew socks, black training shoes with neon-lime accents, and a black smartwatch on his left wrist.
+
+Exercise: Standing Hamstring Stretch. Side-on profile view, camera at his side at the same distance and height. No equipment. 
+Movement: Side view, standing; one heel placed slightly forward with toes lifted and a soft knee. Hinges forward from the hips with a long, flat spine until a mild stretch is shown, holds still with slow breathing, then returns upright.
+
+Setting: A clean, dark charcoal-green photography studio with a seamless backdrop and a soft floor reflection, soft key light from the front-left and a subtle neon-lime rim light from behind. Identical background, lighting and colour grade in every clip.
+Camera: Locked-off tripod camera, no zoom, no pan, no camera shake, eye-level, full body visible from head to feet with hands and feet fully in frame and a little headroom, subject centred, 4:5 portrait framing.
+Style: Photorealistic, natural skin texture, smooth realistic motion at 24-30 fps, anatomically correct joints and proportions, correct exercise technique.
+Length: about 5 seconds, one smooth looping cycle (end pose = start pose).
+
+Negative prompt: text, captions, subtitles, watermark, logos other than the small shirt logo, extra people, extra limbs or fingers, distorted hands or feet, changing face or outfit, camera movement, zoom, cuts, blur, flicker, background change, music, speech
+
+REFERENCE: attach video-production/reference/aibee-master-reference.png as the character/identity reference.
+OUTPUT: 4:5 portrait (720x900 or larger), 24-30 fps, 3-8 seconds, no audio, seamless loop (last frame matches first frame)

@@ -1,0 +1,140 @@
+{
+ "exercises": {
+  "squats": {
+   "camera": "front",
+   "loopSeconds": 5,
+   "motion": "Standing with feet shoulder-width apart, toes turned out slightly, arms hanging. He sits hips back and down with a neutral spine and chest up, knees tracking over the toes (no inward collapse), heels flat, arms rise forward for balance. Lowers until thighs are about parallel, pauses briefly, then drives through the whole foot back to standing. Slow, controlled tempo: ~2 s down, ~2 s up.",
+   "equipment": [
+    "None"
+   ],
+   "name": "Bodyweight Squat"
+  },
+  "push-ups": {
+   "camera": "side",
+   "loopSeconds": 5,
+   "motion": "Side view on a plain studio floor mat. High plank, hands under shoulders, body one straight line head to heels, hips neither sagging nor piking. Elbows bend to about 45 degrees from the torso, chest lowers to a fist-height above the floor, then presses up to straight arms. Neck neutral. ~2 s down, ~1.5 s up.",
+   "equipment": [
+    "None"
+   ],
+   "name": "Push-up"
+  },
+  "lunges": {
+   "camera": "3q",
+   "loopSeconds": 6,
+   "motion": "Standing tall, feet hip-width, hands on hips. Steps one foot straight back and lowers until both knees are bent about 90 degrees, front shin vertical, front knee over the ankle, torso upright, back heel lifted. Pushes through the front foot to stand, feet together, then repeats on the other leg. Smooth tempo.",
+   "equipment": [
+    "None"
+   ],
+   "name": "Reverse Lunge"
+  },
+  "plank": {
+   "camera": "side",
+   "loopSeconds": 4,
+   "motion": "Side view. Forearm plank: elbows under shoulders, forearms flat on the mat, toes tucked, body a straight line from head to heels, glutes and abs braced, neck neutral. A static hold with only slow natural breathing movement; nothing else moves. Seamless loop.",
+   "equipment": [
+    "None"
+   ],
+   "name": "Forearm Plank"
+  },
+  "jumping-jacks": {
+   "camera": "front",
+   "loopSeconds": 3,
+   "motion": "Front view. Feet together, arms by sides. Jumps feet apart to just wider than shoulders while sweeping straight arms out and overhead until hands nearly meet, then jumps back to feet together and arms down. Soft landings on the balls of the feet with slightly bent knees. Steady rhythm, ~1 s per rep, 3 reps per loop.",
+   "equipment": [
+    "None"
+   ],
+   "name": "Jumping Jacks"
+  },
+  "bicep-curls": {
+   "camera": "front",
+   "loopSeconds": 6,
+   "motion": "Front view, holding a dumbbell in each hand. Stands tall, feet shoulder-width, elbows pinned to the ribs, palms forward. Curls both dumbbells toward the shoulders without swinging the torso or moving the upper arms, squeezes briefly at the top, then lowers slowly to full extension. ~1.5 s up, ~2 s down.",
+   "equipment": [
+    "Dumbbells"
+   ],
+   "name": "Dumbbell Bicep Curl"
+  },
+  "glute-bridge": {
+   "camera": "side",
+   "loopSeconds": 5,
+   "motion": "Side view, lying on his back on a mat, knees bent, feet flat hip-width, arms by the sides. Presses through the heels and lifts the hips until shoulders, hips and knees form a straight line, squeezes the glutes without arching the lower back, then lowers slowly.",
+   "equipment": [
+    "None"
+   ],
+   "name": "Glute Bridge"
+  },
+  "dumbbell-rows": {
+   "camera": "side",
+   "loopSeconds": 6,
+   "motion": "Side view. One hand and the same-side knee on a flat bench, other foot on the floor, back flat and parallel to the floor, neutral neck. The free hand pulls a dumbbell to the hip by driving the elbow back close to the body, torso still (no twisting), then lowers to full arm extension.",
+   "equipment": [
+    "Dumbbell",
+    "Bench"
+   ],
+   "name": "One-Arm Dumbbell Row"
+  },
+  "shoulder-press": {
+   "camera": "front",
+   "loopSeconds": 6,
+   "motion": "Front view, standing tall with a dumbbell in each hand at shoulder height, palms forward, core braced. Presses both dumbbells overhead to nearly straight arms without arching the lower back or shrugging, then lowers under control to shoulder height.",
+   "equipment": [
+    "Dumbbells"
+   ],
+   "name": "Dumbbell Shoulder Press"
+  },
+  "leg-raises": {
+   "camera": "side",
+   "loopSeconds": 6,
+   "motion": "Side view lying on his back on a mat, legs straight, hands under the hips, lower back pressed to the floor. Raises both straight legs together to vertical, then lowers slowly until the feet hover just above the floor without the lower back lifting.",
+   "equipment": [
+    "None"
+   ],
+   "name": "Lying Leg Raise"
+  },
+  "bird-dog": {
+   "camera": "side",
+   "loopSeconds": 8,
+   "motion": "Side view on hands and knees on a mat, wrists under shoulders, knees under hips, flat back. Extends the opposite arm and leg until level with the torso, hips square, pauses, returns with control, then switches sides.",
+   "equipment": [
+    "None"
+   ],
+   "name": "Bird Dog"
+  },
+  "cat-cow": {
+   "camera": "side",
+   "loopSeconds": 8,
+   "motion": "Side view on hands and knees. Inhales: belly drops and chest and tailbone lift (cow); exhales: spine rounds toward the ceiling and head drops (cat). Slow flowing movement within a comfortable range, matched to breath.",
+   "equipment": [
+    "None"
+   ],
+   "name": "Cat-Cow"
+  },
+  "hamstring-stretch": {
+   "camera": "side",
+   "loopSeconds": 5,
+   "motion": "Side view, standing; one heel placed slightly forward with toes lifted and a soft knee. Hinges forward from the hips with a long, flat spine until a mild stretch is shown, holds still with slow breathing, then returns upright.",
+   "equipment": [
+    "None"
+   ],
+   "name": "Standing Hamstring Stretch"
+  },
+  "cross-body-shoulder-stretch": {
+   "camera": "front",
+   "loopSeconds": 4,
+   "motion": "Front view, standing tall. Brings one arm straight across the chest at shoulder height and gently holds it above the elbow with the opposite hand, shoulders relaxed and down. Holds with slow breathing, then releases.",
+   "equipment": [
+    "None"
+   ],
+   "name": "Cross-Body Shoulder Stretch"
+  },
+  "quad-stretch": {
+   "camera": "front",
+   "loopSeconds": 4,
+   "motion": "Front view, standing tall, one hand lightly touching a wall for balance. Bends one knee and holds the ankle behind him, knees together, hips tucked, torso upright. Holds still with slow breathing, then lowers the foot.",
+   "equipment": [
+    "None"
+   ],
+   "name": "Standing Quad Stretch"
+  }
+ }
+}

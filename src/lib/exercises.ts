@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 export type Difficulty = 'beginner' | 'intermediate' | 'advanced'
-export interface ExerciseVideo { mp4?: string; webm?: string; poster?: string }
+export interface ExerciseVideo { mp4?: string; webm?: string; poster?: string; /** human-reviewed for form, safety and Coach Aibee consistency; unreviewed clips are never shown */ reviewed?: boolean }
 export interface Exercise {
   id: string; name: string; category: string; muscles: string[]; equipment: string[]
   difficulty: Difficulty; type: 'reps' | 'time'
@@ -57,6 +57,13 @@ export function filterExercises(list: Exercise[], f: Filters, favourites?: strin
     (!f.category || e.category === f.category) && (!f.difficulty || e.difficulty === f.difficulty) &&
     (!f.equipment || (f.equipment === 'None' ? e.equipment.includes('None') : e.equipment.includes(f.equipment))) &&
     (!onlyFav || favourites?.includes(e.id)))
+}
+/** Usable demo sources for an exercise. Clips are only shown once approved (QA can set localStorage['fitr-preview-videos']='1'). */
+export function videoSources(e: Exercise, preview = typeof localStorage !== 'undefined' && localStorage.getItem('fitr-preview-videos') === '1') {
+  const v = e.video
+  if (!v || !(v.reviewed || preview)) return { sources: [] as { src: string; type: string }[], poster: undefined as string | undefined }
+  const sources = [v.mp4 && { src: asset(v.mp4)!, type: 'video/mp4' }, v.webm && { src: asset(v.webm)!, type: 'video/webm' }].filter(Boolean) as { src: string; type: string }[]
+  return { sources, poster: asset(v.poster) }
 }
 export const targetLabel = (i: { reps?: number; seconds?: number; sets: number }) =>
   i.reps ? `${i.sets} × ${i.reps} reps` : `${i.sets} × ${i.seconds}s`

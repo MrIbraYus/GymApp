@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { asset, type Exercise } from '../lib/exercises'
+import { videoSources, type Exercise } from '../lib/exercises'
 import { Icon, type IconName } from './ui/Icon'
 
 export const CATEGORY_ICON: Record<string, IconName> = {
@@ -25,10 +25,11 @@ export function ExerciseFallback({ exercise, compact = false }: { exercise: Exer
 
 /** Poster-only thumbnail for list cards (never loads the video file). */
 export function ExerciseThumb({ exercise }: { exercise: Exercise }) {
-  const [bad, setBad] = useState(!exercise.video?.poster)
-  return bad
+  const poster = videoSources(exercise).poster
+  const [bad, setBad] = useState(!poster)
+  return bad || !poster
     ? <div className="grid h-full w-full place-items-center bg-forest/70 text-accent-ink"><Icon name={CATEGORY_ICON[exercise.category] ?? 'dumbbell'} size={30} /></div>
-    : <img src={asset(exercise.video?.poster)} alt="" loading="lazy" onError={() => setBad(true)} className="h-full w-full object-cover" />
+    : <img src={poster} alt="" loading="lazy" onError={() => setBad(true)} className="h-full w-full object-cover" />
 }
 
 /**
@@ -36,8 +37,7 @@ export function ExerciseThumb({ exercise }: { exercise: Exercise }) {
  * paused when off-screen / tab hidden / reduced-motion, static fallback on error. No autoplay with sound.
  */
 export function ExerciseVideo({ exercise, className = '', autoPlay = true, compact = false }: { exercise: Exercise; className?: string; autoPlay?: boolean; compact?: boolean }) {
-  const v = exercise.video
-  const sources = [v?.mp4 && { src: asset(v.mp4)!, type: 'video/mp4' }, v?.webm && { src: asset(v.webm)!, type: 'video/webm' }].filter(Boolean) as { src: string; type: string }[]
+  const { sources, poster } = videoSources(exercise)
   const ref = useRef<HTMLVideoElement>(null)
   const [state, setState] = useState<'loading' | 'ready' | 'error'>(sources.length ? 'loading' : 'error')
   const [playing, setPlaying] = useState(false)
@@ -63,7 +63,7 @@ export function ExerciseVideo({ exercise, className = '', autoPlay = true, compa
   return (
     <div className={`relative overflow-hidden bg-forest/60 ${className}`}>
       {state === 'loading' && <div className="absolute inset-0 animate-pulse bg-surface2/60" aria-hidden />}
-      <video ref={ref} key={exercise.id} muted loop playsInline preload="metadata" poster={asset(v?.poster)} disablePictureInPicture
+      <video ref={ref} key={exercise.id} muted loop playsInline preload="metadata" poster={poster} disablePictureInPicture
         aria-label={`${exercise.name} demonstration`} className="h-full w-full object-cover"
         onLoadedData={() => setState('ready')} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
         onError={() => { if (++failed.current >= sources.length) setState('error') }}>

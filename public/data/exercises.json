@@ -40,7 +40,8 @@
    "video": {
     "mp4": "videos/exercises/squats.mp4",
     "webm": "videos/exercises/squats.webm",
-    "poster": "videos/exercises/posters/squats.jpg"
+    "poster": "videos/exercises/posters/squats.jpg",
+    "reviewed": false
    },
    "tags": [
     "lower body",
@@ -86,7 +87,8 @@
    "video": {
     "mp4": "videos/exercises/push-ups.mp4",
     "webm": "videos/exercises/push-ups.webm",
-    "poster": "videos/exercises/posters/push-ups.jpg"
+    "poster": "videos/exercises/posters/push-ups.jpg",
+    "reviewed": false
    },
    "tags": [
     "upper body",
@@ -131,7 +133,8 @@
    "video": {
     "mp4": "videos/exercises/lunges.mp4",
     "webm": "videos/exercises/lunges.webm",
-    "poster": "videos/exercises/posters/lunges.jpg"
+    "poster": "videos/exercises/posters/lunges.jpg",
+    "reviewed": false
    },
    "tags": [
     "lower body",
@@ -177,7 +180,8 @@
    "video": {
     "mp4": "videos/exercises/plank.mp4",
     "webm": "videos/exercises/plank.webm",
-    "poster": "videos/exercises/posters/plank.jpg"
+    "poster": "videos/exercises/posters/plank.jpg",
+    "reviewed": false
    },
    "tags": [
     "core",
@@ -221,7 +225,8 @@
    "video": {
     "mp4": "videos/exercises/jumping-jacks.mp4",
     "webm": "videos/exercises/jumping-jacks.webm",
-    "poster": "videos/exercises/posters/jumping-jacks.jpg"
+    "poster": "videos/exercises/posters/jumping-jacks.jpg",
+    "reviewed": false
    },
    "tags": [
     "cardio",
@@ -265,7 +270,8 @@
    "video": {
     "mp4": "videos/exercises/bicep-curls.mp4",
     "webm": "videos/exercises/bicep-curls.webm",
-    "poster": "videos/exercises/posters/bicep-curls.jpg"
+    "poster": "videos/exercises/posters/bicep-curls.jpg",
+    "reviewed": false
    },
    "tags": [
     "arms",
@@ -308,7 +314,8 @@
    "video": {
     "mp4": "videos/exercises/glute-bridge.mp4",
     "webm": "videos/exercises/glute-bridge.webm",
-    "poster": "videos/exercises/posters/glute-bridge.jpg"
+    "poster": "videos/exercises/posters/glute-bridge.jpg",
+    "reviewed": false
    },
    "tags": [
     "glutes",
@@ -353,7 +360,8 @@
    "video": {
     "mp4": "videos/exercises/dumbbell-rows.mp4",
     "webm": "videos/exercises/dumbbell-rows.webm",
-    "poster": "videos/exercises/posters/dumbbell-rows.jpg"
+    "poster": "videos/exercises/posters/dumbbell-rows.jpg",
+    "reviewed": false
    },
    "tags": [
     "back",
@@ -397,7 +405,8 @@
    "video": {
     "mp4": "videos/exercises/shoulder-press.mp4",
     "webm": "videos/exercises/shoulder-press.webm",
-    "poster": "videos/exercises/posters/shoulder-press.jpg"
+    "poster": "videos/exercises/posters/shoulder-press.jpg",
+    "reviewed": false
    },
    "tags": [
     "shoulders",
@@ -439,7 +448,8 @@
    "video": {
     "mp4": "videos/exercises/leg-raises.mp4",
     "webm": "videos/exercises/leg-raises.webm",
-    "poster": "videos/exercises/posters/leg-raises.jpg"
+    "poster": "videos/exercises/posters/leg-raises.jpg",
+    "reviewed": false
    },
    "tags": [
     "core"
@@ -481,7 +491,8 @@
    "video": {
     "mp4": "videos/exercises/bird-dog.mp4",
     "webm": "videos/exercises/bird-dog.webm",
-    "poster": "videos/exercises/posters/bird-dog.jpg"
+    "poster": "videos/exercises/posters/bird-dog.jpg",
+    "reviewed": false
    },
    "tags": [
     "core",
@@ -522,7 +533,8 @@
    "video": {
     "mp4": "videos/exercises/cat-cow.mp4",
     "webm": "videos/exercises/cat-cow.webm",
-    "poster": "videos/exercises/posters/cat-cow.jpg"
+    "poster": "videos/exercises/posters/cat-cow.jpg",
+    "reviewed": false
    },
    "tags": [
     "mobility",
@@ -563,7 +575,8 @@
    "video": {
     "mp4": "videos/exercises/hamstring-stretch.mp4",
     "webm": "videos/exercises/hamstring-stretch.webm",
-    "poster": "videos/exercises/posters/hamstring-stretch.jpg"
+    "poster": "videos/exercises/posters/hamstring-stretch.jpg",
+    "reviewed": false
    },
    "tags": [
     "stretch",
@@ -603,7 +616,8 @@
    "video": {
     "mp4": "videos/exercises/cross-body-shoulder-stretch.mp4",
     "webm": "videos/exercises/cross-body-shoulder-stretch.webm",
-    "poster": "videos/exercises/posters/cross-body-shoulder-stretch.jpg"
+    "poster": "videos/exercises/posters/cross-body-shoulder-stretch.jpg",
+    "reviewed": false
    },
    "tags": [
     "stretch",
@@ -643,7 +657,8 @@
    "video": {
     "mp4": "videos/exercises/quad-stretch.mp4",
     "webm": "videos/exercises/quad-stretch.webm",
-    "poster": "videos/exercises/posters/quad-stretch.jpg"
+    "poster": "videos/exercises/posters/quad-stretch.jpg",
+    "reviewed": false
    },
    "tags": [
     "stretch",
