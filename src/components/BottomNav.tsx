@@ -13,8 +13,8 @@ const TABS: { to: string; label: string; icon: IconName }[] = [
 
 export function BottomNav() {
   return (
-    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 px-4 pb-safe">
-      <ul className="mx-auto flex max-w-md items-center justify-between rounded-[30px] border bg-surface/90 p-1.5 shadow-card backdrop-blur-xl">
+    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 border-t bg-surface/90 px-3 pt-2 pb-dock backdrop-blur-xl">
+      <ul className="mx-auto flex max-w-md items-center justify-between">
         {TABS.map((t) => (
           <li key={t.to} className="flex-1">
             <NavLink to={t.to} end={t.to === '/'} onClick={() => haptic(6)}

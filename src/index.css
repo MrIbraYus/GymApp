@@ -57,6 +57,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 @layer utilities {
   .pt-safe { padding-top: max(env(safe-area-inset-top), 12px); }
+  /* docked tab bar: sits on the screen edge, labels clear the home indicator */
+  .pb-dock { padding-bottom: max(calc(env(safe-area-inset-bottom) - 10px), 6px); }
   .pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 12px); }
   .bg-hero { background-image: var(--hero); }
   .bg-lime-grad { background-image: var(--lime-grad); }
