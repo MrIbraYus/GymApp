@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { videoSources, type Exercise } from '../lib/exercises'
+import { CoachImage } from './ui/CoachImage'
 import { Icon, type IconName } from './ui/Icon'
 
 export const CATEGORY_ICON: Record<string, IconName> = {
@@ -11,7 +12,8 @@ export const CATEGORY_ICON: Record<string, IconName> = {
 export function ExerciseFallback({ exercise, compact = false }: { exercise: Exercise; compact?: boolean }) {
   return (
     <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-forest/70 p-4 text-center" role="img" aria-label={`${exercise.name}: demonstration video not available`}>
-      <span className="grid h-14 w-14 place-items-center rounded-3xl bg-accent/15 text-accent-ink"><Icon name={CATEGORY_ICON[exercise.category] ?? 'dumbbell'} size={30} /></span>
+      {compact ? <span className="grid h-14 w-14 place-items-center rounded-3xl bg-accent/15 text-accent-ink"><Icon name={CATEGORY_ICON[exercise.category] ?? 'dumbbell'} size={30} /></span>
+        : <CoachImage variant="bust" height={150} />}
       <p className={`font-bold ${compact ? "text-sm leading-tight" : ""}`}>{exercise.name}</p>
       <p className="rounded-pill bg-surface2 px-3 py-1 text-xs font-semibold text-muted">{compact ? "Video coming soon" : "Coach Aibee demo video coming soon"}</p>
       {!compact && (

@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Button } from '../../components/ui/Button'
+import { Switch } from '../../components/ui/Switch'
 import { Chip } from '../../components/ui/Chip'
 import { Icon, type IconName } from '../../components/ui/Icon'
 import { LogoMark, Wordmark } from '../../components/ui/Logo'
 import { Segmented } from '../../components/ui/Segmented'
-import { Trainer2D } from '../../components/ui/Trainer2D'
+import { CoachImage } from '../../components/ui/CoachImage'
 import { useSettings, type Level } from '../../store/settings'
 
 const INTERESTS = ['Strength', 'Mobility', 'Cardio', 'Core', 'Flexibility', 'General fitness']
@@ -62,8 +63,8 @@ export function Onboarding() {
       </>),
     trainer: (
       <div className="flex flex-1 flex-col items-center text-center">
-        <Title t="Meet Coach Rio" s="Your personal trainer. Rio demonstrates every exercise and keeps things positive." />
-        <div className="grid flex-1 place-items-center"><Trainer2D pose="greeting" size={240} /></div>
+        <Title t="Meet Coach Aibee" s="Your personal trainer. Aibee demonstrates exercises and keeps things positive." />
+        <div className="my-1 flex w-full flex-1 items-center justify-center"><CoachImage float height="clamp(230px, 46dvh, 470px)" /></div>
         <p className="rounded-card bg-surface2 px-4 py-3 text-sm">“Hey! Ready when you are. We'll go at your pace.”</p>
       </div>),
     interests: (<><Title t="What are you into?" s="Pick any that interest you." />
@@ -83,11 +84,10 @@ export function Onboarding() {
           style={{ minWidth: 0 }} className={`min-h-[56px] aspect-[3/4] rounded-2xl border text-[13px] font-bold ${on ? 'border-transparent bg-lime-grad text-on-accent' : 'bg-surface text-muted'}`}>{d}</button>
       })}</div>
       <p className="mt-4 text-sm text-muted">{profile.workoutDays.length} training day{profile.workoutDays.length === 1 ? '' : 's'} / week{profile.workoutDays.length > 5 ? ' – consider leaving at least two rest days.' : ''}</p></>),
-    reminders: (<><Title t="Gentle reminders" s="Optional. Friendly nudges on your training days only." />
+    reminders: (<><Title t="Gentle reminders" s="Optional. We'll save your preference now; reminders on your training days arrive in an upcoming update." />
       <div className="space-y-4 rounded-card border bg-surface p-5">
-        <label className="flex items-center justify-between font-semibold">Workout reminders
-          <input type="checkbox" className="h-6 w-11 accent-[rgb(var(--accent))]" checked={profile.reminder.enabled}
-            onChange={(e) => updateProfile({ reminder: { ...profile.reminder, enabled: e.target.checked } })} /></label>
+        <div className="flex items-center justify-between font-semibold">Workout reminders
+          <Switch label="Workout reminders" checked={profile.reminder.enabled} onChange={(v) => updateProfile({ reminder: { ...profile.reminder, enabled: v } })} /></div>
         <label className={`flex items-center justify-between font-semibold ${profile.reminder.enabled ? '' : 'opacity-40'}`}>Time
           <input type="time" disabled={!profile.reminder.enabled} value={profile.reminder.time} className="rounded-xl bg-surface2 px-3 py-2"
             onChange={(e) => updateProfile({ reminder: { ...profile.reminder, time: e.target.value } })} /></label>

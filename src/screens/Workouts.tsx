@@ -45,7 +45,7 @@ export function Workouts() {
         <ul className="space-y-2">{sessions.slice(0, 5).map((s) => (
           <li key={s.id}><Card className="flex items-center justify-between p-4"><div><p className="font-bold">{s.routineName}</p>
             <p className="text-xs text-muted">{new Date(s.startedAt).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })} · {s.sets.length} sets · {Math.round(s.durationSec / 60)} min</p></div></Card></li>))}</ul>)}
-      <p className="mt-6 text-center text-xs text-muted"><Link to="/discover" className="text-accent-ink">Browse exercises</Link></p>
+      <p className="mt-6 text-center text-xs text-muted"><Link to="/discover" className="touch-target inline-flex items-center px-3 text-accent-ink">Browse exercises</Link></p>
     </Screen>
   )
 }

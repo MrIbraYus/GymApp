@@ -3,6 +3,7 @@ import { Card } from '../components/ui/Card'
 import { Chip } from '../components/ui/Chip'
 import { Segmented } from '../components/ui/Segmented'
 import { Button } from '../components/ui/Button'
+import { Switch } from '../components/ui/Switch'
 import { useSettings, type Level } from '../store/settings'
 import { AccountCard } from '../components/AccountCard'
 import { Screen } from './Screen'
@@ -41,7 +42,7 @@ export function Profile() {
       </Card>
       <Card className="mb-4 flex items-center justify-between p-5">
         <div><p className="font-bold">Sound effects</p><p className="text-sm text-muted">Timer beeps and completion chimes</p></div>
-        <input aria-label="Sound effects" type="checkbox" checked={sound} onChange={(e) => setSound(e.target.checked)} className="h-6 w-11 accent-[rgb(var(--accent))]" />
+        <Switch label="Sound effects" checked={sound} onChange={setSound} />
       </Card>
       <Card className="p-5">
         <p className="font-bold">Your data</p>

@@ -131,7 +131,7 @@ function PlayerInner({ routine, exercises }: { routine: Routine; exercises: Exer
             {Array.from({ length: item.sets }, (_, i) => <span key={i} className={`h-2.5 flex-1 rounded-pill ${i + 1 < s.set ? 'bg-accent' : i + 1 === s.set ? 'bg-accent/50' : 'bg-surface2'}`} />)}
             <span className="pl-1 text-sm font-bold">Set {s.set}/{item.sets}</span></div>
           <p className="mt-4 text-[15px]">{exercise.movement}</p>
-          <button onClick={() => setShowHow(!showHow)} aria-expanded={showHow} className="mt-3 text-sm font-bold text-accent-ink">{showHow ? 'Hide' : 'Show'} instructions & safety</button>
+          <button onClick={() => setShowHow(!showHow)} aria-expanded={showHow} className="touch-target mt-1 text-sm font-bold text-accent-ink">{showHow ? 'Hide' : 'Show'} instructions & safety</button>
           {showHow && <div className="mt-2 rounded-card border bg-surface p-4 text-sm">
             <ol className="list-decimal space-y-1 pl-5">{exercise.instructions.map((i) => <li key={i}>{i}</li>)}</ol>
             <p className="mt-3 font-bold text-warn">Safety</p><ul className="list-disc space-y-1 pl-5">{exercise.safety.map((i) => <li key={i}>{i}</li>)}</ul></div>}

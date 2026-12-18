@@ -25,7 +25,7 @@ Planned backend: Supabase. Planned hosting: GitHub Pages (`/GymApp/`).
 - PWA manifest, service worker (prompt-based updates), icons, iOS standalone meta tags.
 
 ### Not built yet (honest list)
-Everything beyond the above: exercise library, workout player, 3D trainer (a 2D original “Coach Rio” illustration is the placeholder/fallback until Milestone 3), Supabase, streaks/XP, push, deployment workflow. Workouts/Discover/Progress tabs show a labelled “in development” state.
+Coach Aibee appears as character art (`public/coach/`). Animated exercise demos come from per-exercise videos (see `video-production/`).
 Reminder settings in onboarding are saved but **not delivered** until Milestone 8.
 
 ## Develop

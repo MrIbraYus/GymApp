@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
 import { Icon } from '../components/ui/Icon'
-import { Trainer2D } from '../components/ui/Trainer2D'
+import { CoachImage } from '../components/ui/CoachImage'
 import { useSettings } from '../store/settings'
 import { useRoutines } from '../lib/useRoutines'
 import { dayStatus, plannedDays } from '../lib/planner'
@@ -45,15 +45,15 @@ export function Home() {
         <span className="flex items-center gap-2"><span className="text-accent-ink"><Icon name="flame" /></span><span><b className="text-xl tabular-nums">{ds.current}</b> <span className="text-sm text-muted">day streak</span></span></span>
         <span className="flex items-center gap-2"><span className="text-accent-ink"><Icon name="bolt" /></span><span><span className="text-sm text-muted">Level</span> <b className="text-xl tabular-nums">{lv.level}</b></span></span>
       </button>
-      <Card className="mb-4 flex items-center gap-2 p-5 pr-2">
-        <div className="flex-1">
-          <p className="text-xs font-bold uppercase tracking-widest text-accent-ink">Your trainer</p>
+      <Card className="mb-4 flex items-end gap-2 overflow-hidden pl-5 pt-5">
+        <div className="flex-1 self-center pb-5">
+          <p className="text-xs font-bold uppercase tracking-widest text-accent-ink">Coach Aibee</p>
           <p className="mt-2 text-lg font-bold">{isTraining ? "Let's make today count – at your pace." : 'Enjoy the rest day. Recovery is progress.'}</p>
         </div>
-        <Trainer2D pose="greeting" size={120} />
+        <CoachImage variant="bust" height={132} className="shrink-0 pr-2" />
       </Card>
       <Card className="p-5">
-        <div className="flex items-center gap-3"><span className="text-accent-ink"><Icon name="calendar" /></span><p className="flex-1 font-bold">Your week</p><button type="button" onClick={() => nav('/planner')} className="text-sm font-semibold text-accent-ink">Edit plan</button></div>
+        <div className="flex items-center gap-3"><span className="text-accent-ink"><Icon name="calendar" /></span><p className="flex-1 font-bold">Your week</p><button type="button" onClick={() => nav('/planner')} className="touch-target -mr-2 px-2 text-sm font-semibold text-accent-ink">Edit plan</button></div>
         <div className="mt-4 grid grid-cols-7 gap-2 text-center text-xs font-semibold">
           {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, n) => (
             <div key={n} className="flex flex-col items-center gap-1.5">
