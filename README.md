@@ -11,7 +11,7 @@ Planned backend: Supabase. Planned hosting: GitHub Pages (`/GymApp/`).
 | 2 | Home dashboard, exercise library, exercise details | ⏳ next |
 | 3 | Blender trainer, GLB integration, first animations | ⏳ |
 | 4 | Workout player, timers, planner, routines | ✅ |
-| 5 | Supabase auth/DB, offline persistence | ⏳ |
+| 5 | Supabase auth/DB, offline persistence | 🟡 built; needs your Supabase project to verify (`supabase/README.md`) |
 | 6 | Streaks, XP, achievements, challenges | ⏳ |
 | 7 | Analytics, goals, Discover, monthly reports | ⏳ |
 | 8 | Push notifications, PWA install, offline sync | ⏳ |
