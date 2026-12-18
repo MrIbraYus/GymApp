@@ -41,7 +41,7 @@ let trim = [], vf = base
 if (!flag('no-loop')) {
   const frames = grayFrames(input, 24); const steps = frames.slice(1).map((x, i) => mse(frames[i], x)).sort((a, b) => a - b)
   const typical = Math.max(steps[Math.floor(steps.length / 2)], 0.05)
-  const L = findLoop(frames, 24, Math.min(Math.max(src.dur * 0.45, 1.5), src.dur - 0.6))
+  const L = findLoop(frames, 24, Math.min(Math.max(src.dur * 0.25, 1.5), src.dur - 0.6))
   if (L) {
     const len = L.end - L.start; const exact = L.cost <= typical; console.log(`  seam cost ${L.cost.toFixed(2)} vs typical step ${typical.toFixed(2)}`)
     trim = ['-ss', L.start.toFixed(3), '-t', len.toFixed(3)]
