@@ -1,6 +1,6 @@
 # Coach Aibee video production pack
 
-Master identity reference: `reference/aibee-master-reference.png` (attach it to every generation as the character reference).
+Master identity reference: `reference/aibee-master-reference.png` (plus `reference/aibee-front-fullbody.png`, the clean full-body front view – attach both to every generation).
 Shared look (identity, studio, camera, negative prompt, output spec): `identity.json`. Per-exercise movement scripts: `motions.json`.
 
 ## Workflow (one clip per exercise)
