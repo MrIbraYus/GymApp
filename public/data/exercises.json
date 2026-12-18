@@ -668,7 +668,7 @@
     "mp4": "videos/exercises/quad-stretch.mp4",
     "webm": "videos/exercises/quad-stretch.webm",
     "poster": "videos/exercises/posters/quad-stretch.jpg",
-    "reviewed": false,
+    "reviewed": true,
     "aspect": 1.8,
     "v": "e371dfa7"
    },
